@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Chat Inbox | Khalint Admin</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Admin Sidebar Navigation -->
+        <aside class="dashboard-sidebar" style="border-right-color:var(--border-accent);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="brand-logo">
+                    <div class="logo-icon" style="background:linear-gradient(135deg, var(--accent-blue) 0%, #2563EB 100%);">K</div>
+                    <span>KHALINT <span style="color:var(--accent-blue); font-weight:400;">ADMIN</span></span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i> Admin Overview
+                </a>
+                <a href="orders.html" class="sidebar-link">
+                    <i class="fa-solid fa-box"></i> Order Management
+                </a>
+                <a href="quotes.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-contract"></i> Custom Quotes
+                </a>
+                <a href="customers.html" class="sidebar-link">
+                    <i class="fa-solid fa-users"></i> Customers
+                </a>
+                <a href="pricing.html" class="sidebar-link">
+                    <i class="fa-solid fa-tags"></i> Pricing Rules Config
+                </a>
+                <a href="invoices.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-invoice"></i> Invoices
+                </a>
+                <a href="chat.html" class="sidebar-link active">
+                    <i class="fa-solid fa-comments"></i> Staff Chat Inbox
+                </a>
+                <a href="reports.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i> Revenue & Analytics
+                </a>
+                <a href="admins.html" class="sidebar-link">
+                    <i class="fa-solid fa-user-shield"></i> Staff & Admins
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget">
+                    <div class="user-avatar" style="background:rgba(59, 130, 246, 0.2); color:#60A5FA;">KS</div>
+                    <div class="user-info">
+                        <span class="user-name">Khalint Admin</span>
+                        <span class="user-role">Super Staff</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <h2 style="font-size:1.25rem;">Staff Central Chat Inbox</h2>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <button class="theme-toggle" aria-label="Toggle Theme"></button>
+                    <button onclick="handleSignOut()" class="btn btn-outline btn-sm">Sign Out</button>
+                </div>
+            </header>
+
+            <div class="dashboard-body" style="display:grid; grid-template-columns: 300px 1fr; gap:1.5rem; height:calc(100vh - var(--header-height) - 4rem);">
+                <!-- Left Thread Selection Column -->
+                <div class="glass-card" style="display:flex; flex-direction:column; padding:1rem;">
+                    <h3 style="font-size:1.1rem; margin-bottom:1rem; padding-bottom:0.5rem; border-bottom:1px solid var(--border-color);">Order Conversations</h3>
+                    
+                    <div style="display:flex; flex-direction:column; gap:0.5rem; overflow-y:auto; flex-grow:1;">
+                        <div class="glass-card" style="padding:0.75rem; background:var(--bg-surface-hover); border-color:var(--border-accent); cursor:pointer;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <strong>Jane Doe</strong>
+                                <span style="font-size:0.75rem; color:var(--primary);">KHL-2026-0891</span>
+                            </div>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.25rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Can we make sure the spot UV is on logo?</p>
+                        </div>
+
+                        <div class="glass-card" style="padding:0.75rem; cursor:pointer;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <strong>Olamide B.</strong>
+                                <span style="font-size:0.75rem; color:var(--text-muted);">KHL-2026-0742</span>
+                            </div>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.25rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">When is banner dispatch expected?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Message Stream -->
+                <div class="glass-card" style="display:flex; flex-direction:column; padding:1.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem; margin-bottom:1rem;">
+                        <div>
+                            <strong style="font-size:1.1rem;">Jane Doe (Order #KHL-2026-0891)</strong>
+                            <div style="font-size:0.8rem; color:var(--text-muted);">Standard Business Cards (500 units)</div>
+                        </div>
+                        <a href="orders.html" class="btn btn-outline btn-sm">View Order Record</a>
+                    </div>
+
+                    <div id="admin-chat-stream" style="flex-grow:1; overflow-y:auto; display:flex; flex-direction:column; gap:0.85rem; padding-right:0.5rem; margin-bottom:1rem;">
+                        <div style="background:var(--bg-surface); padding:0.75rem 1rem; border-radius:var(--radius-md); border:1px solid var(--border-color); max-width:70%;">
+                            <div style="font-size:0.75rem; color:var(--accent-blue); font-weight:700;">Jane Doe (Customer)</div>
+                            <p style="font-size:0.9rem; margin-top:0.25rem;">Can we make sure the spot UV is on the logo only?</p>
+                            <span style="font-size:0.7rem; color:var(--text-muted); display:block; margin-top:0.25rem;">16:10 PM</span>
+                        </div>
+
+                        <div style="background:var(--primary-light); border:1px solid var(--border-accent); padding:0.75rem 1rem; border-radius:var(--radius-md); max-width:70%; align-self:flex-end;">
+                            <div style="font-size:0.75rem; color:var(--text-primary); font-weight:700;">You (Staff - Khalint Studio)</div>
+                            <p style="font-size:0.9rem; margin-top:0.25rem;">Hello Jane! Your artwork has been checked and sent to our offset press.</p>
+                            <span style="font-size:0.7rem; color:var(--text-muted); display:block; margin-top:0.25rem;">16:15 PM</span>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleSendStaffMessage(event)" style="display:flex; gap:0.75rem;">
+                        <input type="text" id="admin-chat-input" class="form-control" placeholder="Reply to customer..." required style="flex-grow:1;">
+                        <button type="submit" class="btn btn-primary">Send Reply →</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        function handleSendStaffMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('admin-chat-input');
+            const txt = input.value.trim();
+            if (!txt) return;
+
+            const stream = document.getElementById('admin-chat-stream');
+            const staffMsg = document.createElement('div');
+            staffMsg.style.cssText = 'background:var(--primary-light); border:1px solid var(--border-accent); padding:0.75rem 1rem; border-radius:var(--radius-md); max-width:70%; align-self:flex-end;';
+            staffMsg.innerHTML = `
+                <div style="font-size:0.75rem; color:var(--text-primary); font-weight:700;">You (Staff - Khalint Studio)</div>
+                <p style="font-size:0.9rem; margin-top:0.25rem;">${txt}</p>
+                <span style="font-size:0.7rem; color:var(--text-muted); display:block; margin-top:0.25rem;">Just now</span>
+            `;
+            stream.appendChild(staffMsg);
+            stream.scrollTop = stream.scrollHeight;
+            input.value = '';
+        }
+    </script>
+</body>
+</html>

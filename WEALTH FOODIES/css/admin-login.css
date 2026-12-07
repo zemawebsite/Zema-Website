@@ -1,0 +1,505 @@
+/* ==========================================================================
+   WEALTHY KITCHEN — Admin Login Portal (True Glassmorphism UI)
+   Genuine translucent frosted glass card over vibrant culinary background,
+   calibrated strictly to the official Wealthy Kitchen brand palette.
+   ========================================================================== */
+
+:root {
+  --bg: #0d070a;
+  
+  /* Authentic translucent glass tokens */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-highlight: rgba(255, 255, 255, 0.28);
+  
+  /* Input frosted glass tokens */
+  --input-glass: rgba(255, 255, 255, 0.07);
+  --input-glass-hover: rgba(255, 255, 255, 0.11);
+  --input-glass-focus: rgba(255, 255, 255, 0.14);
+  --input-border: rgba(255, 255, 255, 0.20);
+  
+  /* High-contrast crisp typography */
+  --ink: #ffffff;
+  --ink-secondary: rgba(255, 255, 255, 0.88);
+  --muted: rgba(255, 255, 255, 0.72);
+  --placeholder: rgba(255, 255, 255, 0.46);
+  
+  /* Wealthy Kitchen Signature Brand Palette */
+  --wine: #e04a78;
+  --wine-2: #ff6f97;
+  --wine-light: #ff85a2;
+  --wine-dark: #b82c58;
+  --wine-soft: rgba(224, 74, 120, 0.18);
+  --wine-ring: rgba(224, 74, 120, 0.32);
+  
+  --danger: #ff5263;
+  --danger-soft: rgba(255, 82, 99, 0.16);
+  --danger-line: rgba(255, 82, 99, 0.36);
+  
+  --radius-sm: 12px;
+  --radius: 24px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+/* Page Background: Crisp, visible culinary photography with light cinematic dark vignette */
+body {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    /* Layer 1: Clean, non-destructive darkening for readability without wiping out the photo */
+    linear-gradient(135deg, rgba(10, 5, 8, 0.45) 0%, rgba(20, 10, 16, 0.35) 50%, rgba(8, 4, 7, 0.50) 100%),
+    /* Layer 2: High-resolution culinary background photography */
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=85");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.al-stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Genuine Translucent Glassmorphism Card:
+   The background food photography visibly diffuses and blurs through the card. */
+.al-card {
+  width: min(438px, 100%);
+  padding: 40px 36px 32px;
+  border-radius: var(--radius);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.38),
+    0 8px 24px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 var(--glass-highlight);
+  animation: al-card-in .5s var(--ease) both;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+
+@keyframes al-card-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.al-card.is-shake {
+  animation: al-shake .38s var(--ease);
+}
+
+@keyframes al-shake {
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+/* Header & Brand Identity */
+.al-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.al-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: opacity .2s ease;
+}
+
+.al-brand:hover {
+  opacity: 0.92;
+}
+
+.al-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--wine), var(--wine-dark));
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 14px rgba(184, 44, 88, 0.4);
+  flex-shrink: 0;
+}
+
+.al-brand-name {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--ink);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.al-brand-name small {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: var(--wine-light);
+}
+
+/* Typographic Eyebrow & Headings */
+.al-headings {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--wine-light);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  margin-bottom: 8px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+h1 em {
+  color: var(--wine-2);
+  font-style: italic;
+}
+
+.al-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Feedback banner: Restrained frosted alert */
+.al-feedback {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffe6ea;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-line);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  line-height: 1.45;
+  animation: al-card-in .25s var(--ease) both;
+}
+
+.al-feedback.is-info {
+  color: var(--ink);
+  background: var(--wine-soft);
+  border-color: rgba(224, 74, 120, 0.38);
+}
+
+/* Fields & Frosted Glass Inputs */
+.al-field {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.al-field > span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.al-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  height: 50px;
+  border-radius: var(--radius-sm);
+  background: var(--input-glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--input-border);
+  transition:
+    border-color .22s var(--ease),
+    background-color .22s var(--ease),
+    box-shadow .22s var(--ease);
+}
+
+.al-input:hover {
+  background: var(--input-glass-hover);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.al-field-icon {
+  color: var(--muted);
+  font-size: 14px;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: color .22s var(--ease);
+}
+
+.al-input:focus-within {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: var(--input-glass-focus);
+  box-shadow: none; /* ZERO GLOW */
+}
+
+.al-input:focus-within .al-field-icon {
+  color: var(--wine-light);
+}
+
+.al-input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+}
+
+.al-input input::placeholder {
+  color: var(--placeholder);
+}
+
+/* Neutralize browser autofill white/light-blue background clash */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.05) inset !important;
+  box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.05) inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+  font-family: inherit;
+}
+
+/* Password reveal toggle button */
+.al-toggle-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 0;
+  flex-shrink: 0;
+  transition:
+    color .18s var(--ease),
+    background-color .18s var(--ease),
+    transform .18s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.al-toggle-btn:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(1.06);
+}
+
+.al-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.al-toggle-btn:focus-visible {
+  outline: 2px solid var(--wine-light);
+  outline-offset: 2px;
+}
+
+.al-toggle-btn i {
+  pointer-events: none;
+  font-size: 14px;
+}
+
+.al-field.has-error .al-input {
+  border-color: var(--danger);
+  box-shadow: none; /* ZERO GLOW */
+}
+
+/* Primary Button: Wealthy Kitchen Signature Brand Wine */
+.al-submit {
+  width: 100%;
+  height: 50px;
+  margin-top: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--wine), var(--wine-dark));
+  box-shadow: none; /* ZERO GLOW */
+  transition:
+    transform .22s var(--ease),
+    border-color .22s var(--ease),
+    background .22s var(--ease);
+}
+
+.al-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--wine-2), var(--wine));
+  border-color: rgba(255, 255, 255, 0.30);
+  box-shadow: none; /* ZERO GLOW */
+}
+
+.al-submit:active:not(:disabled) {
+  transform: translateY(0) scale(0.99);
+  box-shadow: none; /* ZERO GLOW */
+}
+
+.al-submit i {
+  font-size: 13px;
+  transition: transform .22s var(--ease);
+}
+
+.al-submit:hover:not(:disabled) i {
+  transform: translateX(4px);
+}
+
+.al-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.al-submit.is-loading i {
+  display: none;
+}
+
+.al-submit.is-loading span::after {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-left: 10px;
+  vertical-align: -2px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: al-spin .65s linear infinite;
+}
+
+@keyframes al-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Verified state: Strict Wealthy Kitchen brand palette (zero green) */
+.al-submit.is-success {
+  background: linear-gradient(135deg, var(--wine-2), var(--wine));
+  box-shadow: none; /* ZERO GLOW */
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #fff;
+}
+
+.al-card.is-transitioning {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.985);
+  transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+
+/* Footer: Frosted divider, session security note & storefront link */
+.al-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--glass-border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.al-foot span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.al-foot span i {
+  margin-right: 6px;
+  color: var(--wine-light);
+  font-size: 11px;
+}
+
+.al-foot a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color .18s ease;
+}
+
+.al-foot a:hover {
+  color: var(--wine-light);
+}
+
+@media (max-width: 440px) {
+  .al-card {
+    padding: 30px 22px 24px;
+    border-radius: 20px;
+  }
+  h1 {
+    font-size: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

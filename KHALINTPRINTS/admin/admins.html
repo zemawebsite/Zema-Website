@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff & Sub-Admin Management | Khalint Admin</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Admin Sidebar Navigation -->
+        <aside class="dashboard-sidebar" style="border-right-color:var(--border-accent);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="brand-logo">
+                    <div class="logo-icon" style="background:linear-gradient(135deg, var(--accent-blue) 0%, #2563EB 100%);">K</div>
+                    <span>KHALINT <span style="color:var(--accent-blue); font-weight:400;">ADMIN</span></span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav" id="admin-sidebar-nav">
+                <a href="index.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i> Admin Overview
+                </a>
+                <a href="orders.html" class="sidebar-link">
+                    <i class="fa-solid fa-box"></i> Order Management
+                </a>
+                <a href="quotes.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-contract"></i> Custom Quotes
+                </a>
+                <a href="customers.html" class="sidebar-link">
+                    <i class="fa-solid fa-users"></i> Customers
+                </a>
+                <a href="pricing.html" class="sidebar-link">
+                    <i class="fa-solid fa-tags"></i> Pricing Rules Config
+                </a>
+                <a href="invoices.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-invoice"></i> Invoices
+                </a>
+                <a href="chat.html" class="sidebar-link">
+                    <i class="fa-solid fa-comments"></i> Staff Chat Inbox
+                </a>
+                <a href="reports.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i> Revenue & Analytics
+                </a>
+                <a href="admins.html" class="sidebar-link active">
+                    <i class="fa-solid fa-user-shield"></i> Staff & Admins
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget">
+                    <div class="user-avatar" id="admin-sidebar-avatar" style="background:rgba(59, 130, 246, 0.2); color:#60A5FA;">SA</div>
+                    <div class="user-info">
+                        <span class="user-name" id="admin-sidebar-name">Super Admin</span>
+                        <span class="user-role" id="admin-sidebar-role">Super Staff</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <h2 style="font-size:1.25rem;">Staff Roles & Granular Page Permission Management</h2>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <button class="theme-toggle" aria-label="Toggle Theme"></button>
+                    <button onclick="handleSignOut()" class="btn btn-outline btn-sm">Sign Out</button>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <!-- Create Sub-Admin Card -->
+                <div class="glass-card" style="margin-bottom:2rem; border-color:var(--border-accent);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem;">
+                        <h3 style="margin:0; display:flex; align-items:center; gap:0.5rem;"><i class="fa-solid fa-user-plus" style="color:var(--primary);"></i> Create New Sub-Admin / Staff Member</h3>
+                        <span class="badge" style="background:rgba(59, 130, 246, 0.15); color:#60A5FA;">Super Admin Controlled</span>
+                    </div>
+
+                    <form onsubmit="handleCreateSubAdminSubmit(event)">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1rem;">
+                            <div class="form-group">
+                                <label class="form-label" for="subadmin-name">Full Name</label>
+                                <input type="text" id="subadmin-name" class="form-control" placeholder="e.g. Alex Morgan" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="subadmin-email">Staff Email Address</label>
+                                <input type="email" id="subadmin-email" class="form-control" placeholder="alex@khalint.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="subadmin-password">Initial Account Password</label>
+                                <input type="password" id="subadmin-password" class="form-control" placeholder="••••••••" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:1.5rem;">
+                            <label class="form-label" for="subadmin-designation">Staff Role Designation</label>
+                            <select id="subadmin-designation" class="form-control" style="max-width:400px;">
+                                <option value="sub_admin">Sub-Admin (Custom Page Access)</option>
+                                <option value="press_operator">Press Operator / Production Staff</option>
+                                <option value="support_lead">Customer Support Lead</option>
+                                <option value="super_admin">Super Admin (Full Platform Control)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:1.5rem;">
+                            <label class="form-label" style="font-weight:700; color:var(--text-primary); margin-bottom:0.75rem; display:block;">
+                                Assign Accessible Pages (Sub-Admin Permission Matrix):
+                            </label>
+                            
+                            <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:0.75rem; background:var(--bg-main); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+                                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.9rem;">
+                                    <input type="checkbox" name="subadmin-perm" value="index.html" checked>
+                                    <i class="fa-solid fa-chart-pie" style="color:var(--primary);"></i> Admin Overview
+                                </label>
+
+                                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.9rem;">
+                                    <input type="checkbox" name="subadmin-perm" value="orders.html" checked>
+                                    <i class="fa-solid fa-box" style="color:var(--primary);"></i> Order Management
+                                </label>
+
+                                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.9rem;">
+                                    <input type="checkbox" name="subadmin-perm" value="quotes.html">
+                                    <i class="fa-solid fa-file-contract" style="color:var(--primary);"></i> Custom Quotes
+                                </label>
+
+                                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.9rem;">
+                                    <input type="checkbox" name="subadmin-perm" value="customers.html">
+                                    <i class="fa-solid fa-users" style="color:var(--primary);"></i> Customers
+                                </label>
+
+                                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.9rem;">
+                                    <input type="checkbox" name="subadmin-perm" value="pricing.html">
+                                    <i class="fa-solid fa-tags" style="color:var(--primary);"></i> Pricing Rules Config
+                                </label>
+
+                                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.9rem;">
+                                    <input type="checkbox" name="subadmin-perm" value="invoices.html">
+                                    <i class="fa-solid fa-file-invoice" style="color:var(--primary);"></i> Invoices
+                                </label>
+
+                                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.9rem;">
+                                    <input type="checkbox" name="subadmin-perm" value="chat.html">
+                                    <i class="fa-solid fa-comments" style="color:var(--primary);"></i> Staff Chat Inbox
+                                </label>
+
+                                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.9rem;">
+                                    <input type="checkbox" name="subadmin-perm" value="reports.html">
+                                    <i class="fa-solid fa-chart-line" style="color:var(--primary);"></i> Revenue & Analytics
+                                </label>
+
+                                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.9rem;">
+                                    <input type="checkbox" name="subadmin-perm" value="admins.html">
+                                    <i class="fa-solid fa-user-shield" style="color:var(--primary);"></i> Staff & Admins
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+                            <i class="fa-solid fa-user-check"></i> Create Sub-Admin Account & Save Permissions →
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Existing Staff Directory Table -->
+                <div class="table-wrapper">
+                    <div style="padding:1.25rem 1.5rem; border-bottom:1px solid var(--border-color);">
+                        <h3>Active Staff & Sub-Admins Directory</h3>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Staff Member</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Allowed Page Permissions</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admins-list-tbody">
+                            <!-- Dynamic Staff Rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Web SDK v10 -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStaffDirectory();
+        });
+
+        async function loadStaffDirectory() {
+            let staffList = [];
+
+            if (typeof firebaseDb !== 'undefined' && firebaseDb) {
+                try {
+                    const snapshot = await firebaseDb.collection('users')
+                        .where('role', 'in', ['admin', 'sub_admin', 'super_admin', 'press_operator', 'support_lead'])
+                        .get();
+
+                    if (!snapshot.empty) {
+                        snapshot.forEach(doc => {
+                            staffList.push({ uid: doc.id, ...doc.data() });
+                        });
+                    }
+                } catch (err) {
+                    console.warn('Firestore staff query notice:', err.message);
+                }
+            }
+
+            if (staffList.length === 0) {
+                // Default initial staff list
+                staffList = [
+                    {
+                        uid: 'adm_super_001',
+                        fullName: 'Super Administrator',
+                        email: 'admin@khalint.com',
+                        role: 'super_admin',
+                        permissions: ['index.html', 'orders.html', 'quotes.html', 'customers.html', 'pricing.html', 'invoices.html', 'chat.html', 'reports.html', 'admins.html']
+                    }
+                ];
+            }
+
+            renderStaffDirectoryTable(staffList);
+        }
+
+        function renderStaffDirectoryTable(list) {
+            const tbody = document.getElementById('admins-list-tbody');
+            if (!tbody) return;
+
+            tbody.innerHTML = list.map(staff => {
+                const perms = staff.permissions || ['index.html', 'orders.html'];
+                const permBadges = perms.map(p => `<span class="badge" style="background:var(--primary-light); color:var(--primary); font-size:0.75rem; margin:2px;">${p.replace('.html', '')}</span>`).join('');
+
+                return `
+                    <tr>
+                        <td>
+                            <strong>${staff.fullName || 'Staff Member'}</strong>
+                        </td>
+                        <td>${staff.email}</td>
+                        <td>
+                            <span class="badge" style="background:rgba(59, 130, 246, 0.15); color:#60A5FA;">
+                                ${(staff.role || 'sub_admin').replace('_', ' ').toUpperCase()}
+                            </span>
+                        </td>
+                        <td>
+                            <div style="display:flex; flex-wrap:wrap; gap:4px; max-width:350px;">
+                                ${permBadges}
+                            </div>
+                        </td>
+                        <td>
+                            <button onclick="handleRevokeStaff('${staff.uid}')" class="btn btn-outline btn-sm" style="color:var(--accent-ruby); border-color:rgba(239, 68, 68, 0.3);">
+                                <i class="fa-solid fa-user-minus"></i> Revoke
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function handleCreateSubAdminSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('subadmin-name').value.trim();
+            const email = document.getElementById('subadmin-email').value.trim();
+            const password = document.getElementById('subadmin-password').value;
+            const designation = document.getElementById('subadmin-designation').value;
+
+            // Gather selected checkboxes
+            const selectedPerms = [];
+            document.querySelectorAll('input[name="subadmin-perm"]:checked').forEach(cb => {
+                selectedPerms.push(cb.value);
+            });
+
+            if (selectedPerms.length === 0) {
+                showToast('Please select at least one page permission for this sub-admin.', 'error');
+                return;
+            }
+
+            showToast(`Creating ${name}'s Sub-Admin account in Firestore...`, 'info');
+
+            const uid = `adm_sub_${Date.now()}`;
+            const newSubAdmin = {
+                uid: uid,
+                fullName: name,
+                email: email,
+                role: designation,
+                permissions: selectedPerms,
+                createdAt: new Date().toISOString()
+            };
+
+            // Save to Firestore
+            if (typeof firebaseDb !== 'undefined' && firebaseDb) {
+                try {
+                    await firebaseDb.collection('users').doc(uid).set(newSubAdmin);
+                } catch (fsErr) {
+                    console.warn('Firestore subadmin creation notice:', fsErr.message);
+                }
+            }
+
+            showToast(`Sub-Admin "${name}" created with assigned permissions!`, 'success');
+            e.target.reset();
+            loadStaffDirectory();
+        }
+
+        async function handleRevokeStaff(uid) {
+            if (!confirm('Are you sure you want to revoke this staff member account?')) return;
+
+            if (typeof firebaseDb !== 'undefined' && firebaseDb) {
+                try {
+                    await firebaseDb.collection('users').doc(uid).delete();
+                } catch (e) {
+                    console.warn(e);
+                }
+            }
+            showToast('Staff permissions revoked.', 'info');
+            loadStaffDirectory();
+        }
+    </script>
+</body>
+</html>

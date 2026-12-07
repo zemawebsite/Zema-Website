@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Print Catalogue | Khalint Media & Prints</title>
+    <meta name="description" content="Explore Khalint's full printing catalogue: business cards, banners, flyers, packaging, corporate branding, and custom promotional items.">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon">K</div>
+                <span>KHALINT <span style="color:var(--primary); font-weight:400;">PRINTS</span></span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link active">Services</a>
+                <a href="estimator.html" class="nav-link">Price Estimator</a>
+                <a href="portfolio.html" class="nav-link">Portfolio</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle Theme"></button>
+                <a href="login.html" class="nav-user-mobile-btn" title="Customer Portal Login"><i class="fa-solid fa-user"></i></a>
+                <a href="login.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+                <a href="estimator.html" class="btn btn-primary btn-sm">Get Instant Quote</a>
+                <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav-drawer">
+        <div style="background:var(--primary-light); border:1px solid var(--border-accent); border-radius:var(--radius-md); padding:1rem; text-align:center;">
+            <span style="font-size:0.85rem; color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Have an active order?</span>
+            <a href="login.html" class="btn btn-primary" style="width:100%;"><i class="fa-solid fa-user"></i> Customer Sign In / Register</a>
+        </div>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link active">Services & Catalogue</a>
+        <a href="estimator.html" class="nav-link">Instant Price Estimator</a>
+        <a href="portfolio.html" class="nav-link">Work Portfolio</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <div style="margin-top:auto; display:flex; flex-direction:column; gap:1rem;">
+            <a href="estimator.html" class="btn btn-secondary"><i class="fa-solid fa-calculator"></i> Calculate Instant Price</a>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="section" style="padding-top: calc(var(--header-height) + 3rem); background: var(--bg-surface);">
+        <div class="container">
+            <div class="section-header" style="margin-bottom:0;">
+                <span class="tag">Comprehensive Print Solutions</span>
+                <h1>Print & Brand Catalogue</h1>
+                <p>Select any category below to configure specs and calculate instant pricing for your order.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalogue Section -->
+    <section class="section">
+        <div class="container">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:2rem;">
+                
+                <!-- Category 1: Corporate Stationery -->
+                <div class="service-card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" alt="Business Cards & Stationery">
+                        <span class="badge">Stationery</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Business Cards & Stationery</h3>
+                        <p>Standard, Square, Slim, Velvet Touch, Spot UV, Gold Foil Cards, Letterheads, Envelopes & ID Badges.</p>
+                        <div class="card-footer">
+                            <div class="price-tag">From <span>₦4,500</span> / 100pcs</div>
+                            <a href="estimator.html?product=biz_cards" class="btn btn-primary btn-sm">Calculate Price</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Banners & SAV -->
+                <div class="service-card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1542744094-3a31b272c490?auto=format&fit=crop&w=600&q=80" alt="Banners & SAV Prints">
+                        <span class="badge">Large Format</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Flex Banners & SAV Vinyl</h3>
+                        <p>Roll-up Banners, Heavy Duty Flex, Self-Adhesive Vinyl, Reflective Stickers, Mesh Banners & Billboard Prints.</p>
+                        <div class="card-footer">
+                            <div class="price-tag">From <span>₦1,800</span> / sq ft</div>
+                            <a href="estimator.html?product=banners_sav" class="btn btn-primary btn-sm">Calculate Price</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Flyers & Marketing -->
+                <div class="service-card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=600&q=80" alt="Flyers & Marketing Materials">
+                        <span class="badge">Marketing</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Flyers, Leaflets & Brochures</h3>
+                        <p>A6, A5, A4 Flyers, Bi-Fold & Tri-Fold Brochures, Posters, Catalogs & Magazines on gloss or matte paper.</p>
+                        <div class="card-footer">
+                            <div class="price-tag">From <span>₦8,500</span> / 100pcs</div>
+                            <a href="estimator.html?product=flyers_brochures" class="btn btn-primary btn-sm">Calculate Price</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Packaging -->
+                <div class="service-card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80" alt="Custom Packaging">
+                        <span class="badge">Packaging</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Custom Packaging & Boxes</h3>
+                        <p>Mailer Boxes, Product Sleeves, Kraft Paper Bags, Corrugated Shipping Boxes & Rigid Gift Boxes.</p>
+                        <div class="card-footer">
+                            <div class="price-tag">From <span>₦22,500</span> / 50pcs</div>
+                            <a href="estimator.html?product=custom_packaging" class="btn btn-primary btn-sm">Calculate Price</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 5: Corporate Gifts -->
+                <div class="service-card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80" alt="Corporate Merchandise">
+                        <span class="badge">Merchandise</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Corporate Branding & Gifts</h3>
+                        <p>Custom Branded Mugs, Water Bottles, Lanyards, Keyrings, Flash Drives & Executive Gift Sets.</p>
+                        <div class="card-footer">
+                            <div class="price-tag">From <span>₦12,000</span> / order</div>
+                            <a href="contact.html?type=custom_quote" class="btn btn-secondary btn-sm">Request Quote</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 6: Apparel Print -->
+                <div class="service-card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80" alt="Apparel & Screen Printing">
+                        <span class="badge">Apparel</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Apparel & Screen Printing</h3>
+                        <p>Branded T-Shirts, Polo Shirts, Hoodies, Aprons, Caps & Workwear Embroidery.</p>
+                        <div class="card-footer">
+                            <div class="price-tag">From <span>₦3,500</span> / unit</div>
+                            <a href="contact.html?type=apparel" class="btn btn-secondary btn-sm">Request Quote</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand-logo">
+                        <div class="logo-icon">K</div>
+                        <span>KHALINT <span style="color:var(--primary); font-weight:400;">PRINTS</span></span>
+                    </a>
+                    <p>Khalint Media and Prints is Nigeria's premier digital printing and branding platform, providing instant price calculation, artwork proofing, and express nationwide delivery.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="services.html">Services Catalogue</a>
+                        <a href="estimator.html">Instant Price Estimator</a>
+                        <a href="portfolio.html">Work Showcase</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Client Services</h4>
+                    <div class="footer-links">
+                        <a href="login.html">Client Portal Sign In</a>
+                        <a href="customer/dashboard.html">Customer Dashboard</a>
+                        <a href="customer/new-order.html">Place New Order</a>
+                        <a href="admin/login.html">Staff & Admin Portal</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <div class="footer-links">
+                        <span><i class="fa-solid fa-location-dot" style="color:var(--primary);"></i> 14 Ikeja Way, Lagos, Nigeria</span>
+                        <span><i class="fa-solid fa-phone" style="color:var(--primary);"></i> +234 801 234 5678</span>
+                        <span><i class="fa-solid fa-envelope" style="color:var(--primary);"></i> hello@khalint.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Khalint Media and Prints. All rights reserved.</div>
+                <div style="display:flex; gap:1.5rem;">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="refund-policy.html">Refund Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/pricing-engine.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

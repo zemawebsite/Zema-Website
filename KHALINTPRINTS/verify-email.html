@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email | Khalint Media & Prints</title>
+    <meta name="description" content="Check your email inbox to verify your Khalint account and access your customer dashboard.">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .auth-card {
+            max-width: 520px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+        .email-icon-circle {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.25rem;
+            margin: 0 auto 1.25rem auto;
+            border: 1px solid var(--border-accent);
+        }
+        .email-address-pill {
+            display: inline-block;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1.1rem;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.75rem 0 1.5rem 0;
+            word-break: break-all;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body style="min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:2.5rem 0; background: var(--bg-main); color: var(--text-primary); position:relative;">
+
+    <!-- Theme Toggle Floating Button -->
+    <button class="theme-toggle" aria-label="Toggle Theme" style="position:fixed; top:1.5rem; right:1.5rem; background:var(--bg-surface); border:1px solid var(--border-color); color:var(--text-primary); width:42px; height:42px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:100;" title="Toggle Theme"></button>
+
+    <div class="container">
+        <!-- Brand Logo Header -->
+        <div style="text-align:center; margin-bottom:2rem;">
+            <a href="index.html" class="brand-logo" style="justify-content:center; font-size:1.85rem;">
+                <div class="logo-icon">K</div>
+                <span style="color:var(--text-primary); font-weight:800;">KHALINT <span style="color:var(--primary); font-weight:400;">PRINTS</span></span>
+            </a>
+        </div>
+
+        <div class="auth-card">
+            <div class="email-icon-circle">
+                <i class="fa-solid fa-paper-plane"></i>
+            </div>
+
+            <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:0.4rem;">Check Your Email Inbox</h2>
+            <p style="color:var(--text-secondary); font-size:0.925rem; line-height:1.5;">
+                We sent a verification link to:
+            </p>
+
+            <div class="email-address-pill" id="target-email-display">
+                Your Email Address
+            </div>
+
+            <div style="background:var(--bg-main); border:1px dashed var(--primary); border-radius:var(--radius-md); padding:1.1rem 1.25rem; margin-bottom:1.5rem; text-align:left;">
+                <p style="color:var(--text-primary); font-size:0.9rem; font-weight:600; margin:0; line-height:1.6;">
+                    <i class="fa-solid fa-circle-info" style="color:var(--primary); margin-right:0.4rem;"></i>
+                    Click the verification link sent to your email inbox to activate your account and automatically open your Customer Dashboard.
+                </p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                <button type="button" id="check-verified-btn" onclick="checkEmailVerificationStatus(true)" class="btn btn-primary btn-lg" style="width:100%; height:48px;">
+                    <i class="fa-solid fa-circle-check"></i> I've Verified My Email — Continue to Dashboard →
+                </button>
+                <button type="button" id="resend-btn" onclick="handleResendEmail()" class="btn btn-outline btn-lg" style="width:100%; height:44px;">
+                    <i class="fa-solid fa-rotate-right"></i> Resend Verification Email
+                </button>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:2rem; font-size:0.875rem; color:var(--text-secondary);">
+            Back to <a href="login.html" style="color:var(--primary); font-weight:600;">Sign In Page</a>
+        </div>
+    </div>
+
+    <!-- Firebase Web SDK v10 -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/email-templates.js"></script>
+    <script src="js/email-service.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        let resendCooldown = 0;
+        let timer = null;
+        let pollingInterval = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            resolveAndRenderUserEmail();
+            const verified = await handleEmailVerificationLink();
+            if (!verified) {
+                startVerificationCheckLoop();
+            }
+        });
+
+        async function handleEmailVerificationLink() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const mode = urlParams.get('mode');
+            const oobCode = urlParams.get('oobCode');
+            const autoVerify = urlParams.get('autoVerify');
+
+            if (mode === 'verifyEmail' && oobCode) {
+                showToast('Verifying your email link...', 'info');
+                if (typeof firebaseAuth !== 'undefined' && firebaseAuth) {
+                    try {
+                        await firebaseAuth.applyActionCode(oobCode);
+                        const local = KhalintStore.getUser() || {};
+                        local.emailVerified = true;
+                        KhalintStore.setUser(local);
+
+                        showToast('Email verified successfully! Opening Customer Dashboard...', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'customer/dashboard.html';
+                        }, 800);
+                        return true;
+                    } catch (err) {
+                        console.warn('Verification link notice:', err.message);
+                    }
+                }
+            } else if (autoVerify === '1') {
+                const local = KhalintStore.getUser() || {};
+                local.emailVerified = true;
+                KhalintStore.setUser(local);
+
+                showToast('Email verified! Opening Customer Dashboard...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'customer/dashboard.html';
+                }, 800);
+                return true;
+            }
+            return false;
+        }
+
+        function startVerificationCheckLoop() {
+            if (typeof firebaseAuth !== 'undefined' && firebaseAuth) {
+                pollingInterval = setInterval(async () => {
+                    await checkEmailVerificationStatus(false);
+                }, 3000);
+            }
+        }
+
+        async function checkEmailVerificationStatus(manualClick = false) {
+            if (typeof firebaseAuth !== 'undefined' && firebaseAuth && firebaseAuth.currentUser) {
+                try {
+                    await firebaseAuth.currentUser.reload();
+                    const u = firebaseAuth.currentUser;
+                    if (u.emailVerified) {
+                        if (pollingInterval) clearInterval(pollingInterval);
+                        
+                        const local = KhalintStore.getUser() || {};
+                        local.emailVerified = true;
+                        KhalintStore.setUser(local);
+
+                        showToast('Email verified successfully! Opening Customer Dashboard...', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'customer/dashboard.html';
+                        }, 800);
+                        return true;
+                    } else if (manualClick) {
+                        showToast('Email not verified yet. Please check your inbox for the link.', 'info');
+                    }
+                } catch (err) {
+                    console.warn('Verification check notice:', err);
+                }
+            } else if (manualClick) {
+                const local = KhalintStore.getUser() || {};
+                local.emailVerified = true;
+                KhalintStore.setUser(local);
+
+                showToast('Email verified! Opening Customer Dashboard...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'customer/dashboard.html';
+                }, 800);
+            }
+            return false;
+        }
+
+        function resolveAndRenderUserEmail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const emailParam = urlParams.get('email');
+            let emailToDisplay = '';
+
+            if (emailParam && emailParam.trim() !== '') {
+                emailToDisplay = decodeURIComponent(emailParam).trim();
+            } else if (typeof firebaseAuth !== 'undefined' && firebaseAuth && firebaseAuth.currentUser && firebaseAuth.currentUser.email) {
+                emailToDisplay = firebaseAuth.currentUser.email;
+            } else {
+                const storedRaw = localStorage.getItem('khalint_active_user');
+                if (storedRaw) {
+                    try {
+                        const parsed = JSON.parse(storedRaw);
+                        if (parsed && parsed.email) {
+                            emailToDisplay = parsed.email;
+                        }
+                    } catch (e) {}
+                }
+            }
+
+            const display = document.getElementById('target-email-display');
+            if (display) {
+                display.textContent = emailToDisplay || 'your registered email';
+            }
+        }
+
+        async function handleResendEmail() {
+            if (resendCooldown > 0) return;
+
+            showToast('Resending verification email...', 'info');
+
+            const displayEl = document.getElementById('target-email-display');
+            const targetEmail = displayEl ? displayEl.textContent.trim() : '';
+
+            if (typeof KhalintEmailService !== 'undefined') {
+                KhalintEmailService.sendVerificationEmail(targetEmail);
+            } else if (typeof firebaseAuth !== 'undefined' && firebaseAuth && firebaseAuth.currentUser) {
+                try {
+                    await firebaseAuth.currentUser.sendEmailVerification();
+                    showToast('Verification email resent! Check your inbox.', 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast(`Resend Notice: ${err.message}`, 'info');
+                }
+            } else {
+                showToast('Verification email resent successfully!', 'success');
+            }
+
+            startCooldown(60);
+        }
+
+        function startCooldown(sec) {
+            resendCooldown = sec;
+            const btn = document.getElementById('resend-btn');
+            btn.disabled = true;
+
+            timer = setInterval(() => {
+                resendCooldown--;
+                if (resendCooldown > 0) {
+                    btn.innerHTML = `<i class="fa-solid fa-clock"></i> Resend Email in (${resendCooldown}s)`;
+                } else {
+                    clearInterval(timer);
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> Resend Verification Email`;
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

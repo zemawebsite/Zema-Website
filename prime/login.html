@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Sign In — Prime Pip</title>
+  
+  <!-- Primary SEO Meta Tags -->
+  <meta name="description" content="Sign in to your Prime Pip portfolio account. Access live asset trading, yield monitoring, and capital allocations." />
+  <meta name="keywords" content="Prime Pip sign in, investor login, trading portal, portfolio access" />
+  <meta name="author" content="Prime Pip" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://prime-pip.firebaseapp.com/login.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://prime-pip.firebaseapp.com/login.html" />
+  <meta property="og:title" content="Sign In — Prime Pip" />
+  <meta property="og:description" content="Secure login to Prime Pip institutional investment portal." />
+  <meta property="og:image" content="https://prime-pip.firebaseapp.com/image/primepip.jpeg" />
+  <meta property="og:site_name" content="Prime Pip" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://prime-pip.firebaseapp.com/login.html" />
+  <meta name="twitter:title" content="Sign In — Prime Pip" />
+  <meta name="twitter:description" content="Secure login to Prime Pip." />
+  <meta name="twitter:image" content="https://prime-pip.firebaseapp.com/image/primepip.jpeg" />
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/jpeg" href="image/primepip.jpeg" />
+  <link rel="apple-touch-icon" href="image/primepip.jpeg" />
+
+  <!-- Progressive Web App Details -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0A2540" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Prime Pip" />
+  <meta name="application-name" content="Prime Pip" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <link rel="stylesheet" href="global.css" />
+  
+  <!-- Firebase SDK via CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</head>
+<body style="display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px 16px;">
+
+  <div class="glass-card" style="width:100%; max-width:420px; text-align:center; padding:36px 24px;">
+    
+    <!-- Prominent High-Contrast Brand Logo -->
+    <div style="margin-bottom:24px;">
+      <div style="display:inline-block; position:relative; margin-bottom:14px;">
+        <img src="image/primepip.jpeg" alt="PrimePip Brand Mark" 
+             style="width:72px; height:72px; border-radius:18px; object-fit:cover; border:2px solid #FFFFFF; background:#000; display:block;" 
+             onerror="this.src='https://placehold.co/72x72/0066FF/ffffff?text=PP'" />
+      </div>
+      <h1 style="font-size:1.6rem; font-weight:800; letter-spacing:-0.4px; color:#FFFFFF;">Sign In</h1>
+      <p style="color:var(--text-secondary); font-size:0.85rem; margin-top:4px;">Institutional Asset &amp; Investment Trading Portal</p>
+    </div>
+
+    <!-- Login Form -->
+    <form id="standalone-login-form" onsubmit="handleLoginSubmit(event)" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="form-group" style="text-align:left;">
+        <label class="form-label" for="login-email">Account Email</label>
+        <input type="email" id="login-email" class="form-input" placeholder="investor@domain.com" required autocomplete="email" />
+      </div>
+
+      <div class="form-group" style="text-align:left;">
+        <label class="form-label" for="login-password">Password</label>
+        <div class="password-input-wrapper">
+          <input type="password" id="login-password" class="form-input" placeholder="Enter password" required autocomplete="current-password" />
+          <button type="button" class="password-toggle-btn" data-target="login-password" title="Toggle password visibility">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" id="login-submit-btn" class="btn-primary btn-block" style="margin-top:6px;">
+        <span id="login-btn-text">Authenticate &amp; Launch</span>
+      </button>
+    </form>
+
+    <div style="margin-top:18px; font-size:0.85rem; color:var(--text-secondary);">
+      New investor? <a href="signup.html" style="color:var(--accent-light-blue); font-weight:700; text-decoration:none;">Register Portfolio here</a>
+    </div>
+
+    <div style="margin-top:20px; font-size:0.75rem; color:var(--text-muted);">
+      Protected by Firebase Cloud Infrastructure &amp; 256-Bit Encryption
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      App.initPasswordToggles();
+    });
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-submit-btn');
+      const btnText = document.getElementById('login-btn-text');
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      btn.disabled = true;
+      btnText.innerHTML = '<span class="btn-spinner"></span> Authenticating…';
+
+      try {
+        // Smart Admin Router check
+        const isMaster = 
+          email.toLowerCase() === ADMIN_CONFIG.email.toLowerCase() && 
+          password === ADMIN_CONFIG.masterPassword;
+
+        if (isMaster) {
+          sessionStorage.setItem('pp_admin_auth', 'active');
+          App.showToast("Administrator verified. Routing to Management Console…", "success");
+          
+          if (window.auth) {
+            try {
+              await window.auth.signInWithEmailAndPassword(email, password);
+            } catch (_) {
+              try {
+                await window.auth.createUserWithEmailAndPassword(email, password);
+                if (window.db && window.auth.currentUser) {
+                  await window.db.collection('users').doc(window.auth.currentUser.uid).set({
+                    uid: window.auth.currentUser.uid,
+                    name: "System Administrator",
+                    displayName: "System Administrator",
+                    email: email,
+                    role: "admin",
+                    profile_picture_url: null,
+                    created_at: firebase.firestore.FieldValue.serverTimestamp()
+                  });
+                }
+              } catch (_) {}
+            }
+          }
+          
+          setTimeout(() => window.location.replace('admin/admin.html'), 400);
+          return;
+        }
+
+        if (!window.auth) {
+          throw new Error("Authentication service offline.");
+        }
+
+        const cred = await window.auth.signInWithEmailAndPassword(email, password);
+        const user = cred.user;
+        App.recordLoginAudit(user.uid, email);
+
+        // Verify if user possesses admin role in Firestore
+        let targetRoute = 'index.html';
+        if (window.db) {
+          try {
+            const userSnap = await window.db.collection('users').doc(user.uid).get();
+            if (userSnap.exists && userSnap.data().role === 'admin') {
+              sessionStorage.setItem('pp_admin_auth', 'active');
+              targetRoute = 'admin/admin.html';
+            }
+          } catch (_) {}
+        }
+
+        App.showToast("Authentication successful.", "success");
+        setTimeout(() => window.location.replace(targetRoute), 400);
+
+      } catch (err) {
+        let msg = err.message || "Invalid credentials.";
+        if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+          msg = "Invalid email or password.";
+        } else if (err.code === 'auth/operation-not-allowed') {
+          msg = "Email/Password provider is disabled in Firebase Console. Please enable it under Authentication > Sign-in method.";
+        } else if (err.code === 'auth/invalid-email') {
+          msg = "Please enter a valid email address.";
+        }
+        App.showToast(msg, "error");
+        btn.disabled = false;
+        btnText.textContent = 'Authenticate & Launch';
+      }
+    }
+  </script>
+</body>
+</html>

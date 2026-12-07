@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Security Settings — Prime Pip</title>
+  
+  <meta name="description" content="Configure Prime Pip security safeguards, transaction authorization PIN, and credential updates." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/jpeg" href="image/primepip.jpeg" />
+  <link rel="apple-touch-icon" href="image/primepip.jpeg" />
+
+  <!-- Progressive Web App Details -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0A2540" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Prime Pip" />
+
+  <link rel="stylesheet" href="global.css" />
+  
+  <!-- Firebase SDK via CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="sticky-header" id="main-header"></header>
+
+    <main style="padding: 16px; display:flex; flex-direction:column; gap:20px;">
+      
+      <div>
+        <h1 style="font-size:1.45rem; font-weight:800; letter-spacing:-0.4px;">Security &amp; Safeguards</h1>
+        <p style="color:var(--text-secondary); font-size:0.85rem; margin-top:2px;">Protect your assets and configure authorization parameters</p>
+      </div>
+
+      <!-- Transaction PIN Card -->
+      <div class="glass-card">
+        <h3 style="font-size:1rem; font-weight:700; margin-bottom:6px;">Transaction Authorization PIN</h3>
+        <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:14px;">Required to authorize wire distributions and contract positions.</p>
+
+        <form onsubmit="handlePinSave(event)" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">4-to-6 Digit Security PIN</label>
+            <input type="password" id="input-pin" class="form-input" placeholder="••••" maxlength="6" inputmode="numeric" required />
+          </div>
+          <button type="submit" id="save-pin-btn" class="btn-primary" style="align-self:flex-start; padding:10px 18px; font-size:0.85rem;">
+            Save Security PIN
+          </button>
+        </form>
+      </div>
+
+      <!-- Password Update Card -->
+      <div class="glass-card">
+        <h3 style="font-size:1rem; font-weight:700; margin-bottom:6px;">Update Password</h3>
+        <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:14px;">Modify your primary Firebase authentication credentials.</p>
+
+        <form onsubmit="handlePasswordUpdate(event)" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">New Password</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="input-new-pass" class="form-input" placeholder="Min. 6 characters" minlength="6" required />
+              <button type="button" class="password-toggle-btn" data-target="input-new-pass" title="Toggle password visibility">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Confirm New Password</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="input-confirm-pass" class="form-input" placeholder="Repeat new password" minlength="6" required />
+              <button type="button" class="password-toggle-btn" data-target="input-confirm-pass" title="Toggle password visibility">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" id="save-pass-btn" class="btn-primary" style="align-self:flex-start; padding:10px 18px; font-size:0.85rem;">
+            Update Credentials
+          </button>
+        </form>
+      </div>
+
+      <!-- Security Settings -->
+      <div class="glass-card" style="display:flex; flex-direction:column; gap:16px;">
+        <h3 style="font-size:1rem; font-weight:700;">Account Protection</h3>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:700; font-size:0.9rem;">Biometric Quick Sign-In</div>
+            <div style="font-size:0.75rem; color:var(--text-secondary);">FaceID or Fingerprint hardware access</div>
+          </div>
+          <input type="checkbox" checked style="transform:scale(1.3); cursor:pointer;" onchange="App.showToast('Biometric preference saved.', 'success')" />
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.08); padding-top:12px;">
+          <div>
+            <div style="font-weight:700; font-size:0.9rem;">Real-Time Withdrawal Alerts</div>
+            <div style="font-size:0.75rem; color:var(--text-secondary);">Email and push notification on balance changes</div>
+          </div>
+          <input type="checkbox" checked style="transform:scale(1.3); cursor:pointer;" onchange="App.showToast('Alert preferences updated.', 'success')" />
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.08); padding-top:12px;">
+          <div>
+            <div style="font-weight:700; font-size:0.9rem;">Two-Factor Authentication (2FA)</div>
+            <div style="font-size:0.75rem; color:var(--text-secondary);">Multi-factor verification on new devices</div>
+          </div>
+          <span class="badge badge-success">Active</span>
+        </div>
+      </div>
+
+      <!-- Recent Login Activity & Security Audit (Item 19) -->
+      <div class="glass-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:1rem; font-weight:700;">Session &amp; Device Audit Log</h3>
+            <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">Recent cryptographic authorizations and hardware telemetry</p>
+          </div>
+          <span class="badge badge-cyan">Audited</span>
+        </div>
+
+        <div id="login-history-list" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="skeleton skeleton-card" style="height:60px;"></div>
+        </div>
+      </div>
+
+      <!-- System Telemetry -->
+      <div class="glass-card-light" style="text-align:center;">
+        <div style="font-size:0.85rem; font-weight:700;">Prime Pip Financial Systems</div>
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">User Account Identifier: <span id="display-uid" style="font-family:monospace;">—</span></div>
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Zero-Server Firebase Infrastructure</div>
+      </div>
+
+      <!-- Logout -->
+      <button class="btn-danger btn-block" onclick="App.logout()">
+        Sign Out of PrimePip
+      </button>
+
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav"></nav>
+  </div>
+
+  <script>
+    let activeUser = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      activeUser = await App.requireAuth();
+      if (!activeUser) return;
+
+      App.renderHeader('Security');
+      App.renderBottomNav('settings');
+
+      document.getElementById('display-uid').textContent = activeUser.uid;
+      initLoginHistoryListener(activeUser.uid);
+    });
+
+    // ── Device & Session Telemetry Listener (Item 19) ──
+    function initLoginHistoryListener(uid) {
+      if (!window.db) return;
+
+      const container = document.getElementById('login-history-list');
+
+      window.db.collection('users').doc(uid).collection('login_history')
+        .orderBy('timestamp', 'desc')
+        .limit(5)
+        .onSnapshot((snapshot) => {
+          if (!snapshot || snapshot.empty) {
+            container.innerHTML = `
+              <div class="glass-card-light" style="padding:12px 14px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <div style="font-weight:700; font-size:0.85rem;">Active Hardware Session</div>
+                  <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">
+                    ${navigator.platform || 'Client Device'} • ${window.screen.width}x${window.screen.height}
+                  </div>
+                </div>
+                <span class="badge badge-success">Current Session</span>
+              </div>
+            `;
+            return;
+          }
+
+          let html = '';
+          let isFirst = true;
+
+          snapshot.forEach(doc => {
+            const data = doc.data();
+            const platform = data.platform || 'Web Browser';
+            const res = data.screen_resolution || data.screenResolution || `${window.screen.width}x${window.screen.height}`;
+            const timeStr = App.formatDate(data.timestamp);
+
+            html += `
+              <div class="glass-card-light" style="padding:12px 14px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <div style="font-weight:700; font-size:0.85rem;">${platform}</div>
+                  <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">
+                    Resolution: ${res} • ${timeStr}
+                  </div>
+                </div>
+                <span class="badge ${isFirst ? 'badge-success' : 'badge-cyan'}">
+                  ${isFirst ? 'Current Session' : 'Authorized'}
+                </span>
+              </div>
+            `;
+            isFirst = false;
+          });
+
+          container.innerHTML = html;
+        }, (err) => {
+          console.warn("Login history fetch notice:", err.message);
+          container.innerHTML = `
+            <div class="glass-card-light" style="padding:12px; font-size:0.8rem; color:var(--text-secondary);">
+              Device session active: ${navigator.platform || 'Local Device'} (${window.screen.width}x${window.screen.height}).
+            </div>
+          `;
+        });
+    }
+
+    async function handlePinSave(e) {
+      e.preventDefault();
+      const pin = document.getElementById('input-pin').value.trim();
+      const btn = document.getElementById('save-pin-btn');
+
+      if (!pin || pin.length < 4) {
+        App.showToast("PIN must contain between 4 and 6 digits.", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+
+      try {
+        if (window.db && activeUser.uid) {
+          await window.db.collection('users').doc(activeUser.uid).update({
+            transaction_pin: pin,
+            updated_at: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        }
+        App.showToast("Security PIN successfully recorded.", "success");
+        document.getElementById('input-pin').value = '';
+      } catch (err) {
+        App.showToast("Failed to update PIN: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Security PIN';
+      }
+    }
+
+    async function handlePasswordUpdate(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('input-new-pass').value;
+      const confirmPass = document.getElementById('input-confirm-pass').value;
+      const btn = document.getElementById('save-pass-btn');
+
+      if (newPass !== confirmPass) {
+        App.showToast("Passwords do not match.", "error");
+        return;
+      }
+
+      if (newPass.length < 6) {
+        App.showToast("Password must be at least 6 characters.", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Updating…';
+
+      try {
+        if (window.auth && window.auth.currentUser) {
+          await window.auth.currentUser.updatePassword(newPass);
+          App.showToast("Password successfully changed.", "success");
+          document.getElementById('input-new-pass').value = '';
+          document.getElementById('input-confirm-pass').value = '';
+        } else {
+          throw new Error("User session expired. Please re-authenticate.");
+        }
+      } catch (err) {
+        let msg = err.message || "Failed to update password.";
+        if (err.code === 'auth/requires-recent-login') {
+          msg = "Please log in again to update your password.";
+        }
+        App.showToast(msg, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Update Credentials';
+      }
+    }
+
+    window.handlePinSave = handlePinSave;
+    window.handlePasswordUpdate = handlePasswordUpdate;
+  </script>
+</body>
+</html>

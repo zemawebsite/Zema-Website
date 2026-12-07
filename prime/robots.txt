@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /investments.html
+Allow: /auth.html
+Allow: /login.html
+Allow: /signup.html
+Allow: /profile.html
+Allow: /settings.html
+
+# Administrative and private endpoints
+Disallow: /admin/
+Disallow: /admin.html
+
+Sitemap: https://prime-pip.firebaseapp.com/sitemap.xml
+

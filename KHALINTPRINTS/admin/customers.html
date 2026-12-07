@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Directory | Khalint Admin</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Admin Sidebar Navigation -->
+        <aside class="dashboard-sidebar" style="border-right-color:var(--border-accent);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="brand-logo">
+                    <div class="logo-icon" style="background:linear-gradient(135deg, var(--accent-blue) 0%, #2563EB 100%);">K</div>
+                    <span>KHALINT <span style="color:var(--accent-blue); font-weight:400;">ADMIN</span></span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i> Admin Overview
+                </a>
+                <a href="orders.html" class="sidebar-link">
+                    <i class="fa-solid fa-box"></i> Order Management
+                </a>
+                <a href="quotes.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-contract"></i> Custom Quotes
+                </a>
+                <a href="customers.html" class="sidebar-link active">
+                    <i class="fa-solid fa-users"></i> Customers
+                </a>
+                <a href="pricing.html" class="sidebar-link">
+                    <i class="fa-solid fa-tags"></i> Pricing Rules Config
+                </a>
+                <a href="invoices.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-invoice"></i> Invoices
+                </a>
+                <a href="chat.html" class="sidebar-link">
+                    <i class="fa-solid fa-comments"></i> Staff Chat Inbox
+                </a>
+                <a href="reports.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i> Revenue & Analytics
+                </a>
+                <a href="admins.html" class="sidebar-link">
+                    <i class="fa-solid fa-user-shield"></i> Staff & Admins
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget">
+                    <div class="user-avatar" style="background:rgba(59, 130, 246, 0.2); color:#60A5FA;">KS</div>
+                    <div class="user-info">
+                        <span class="user-name">Khalint Admin</span>
+                        <span class="user-role">Super Staff</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <h2 style="font-size:1.25rem;">Customer Directory</h2>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <button class="theme-toggle" aria-label="Toggle Theme"></button>
+                    <button onclick="handleSignOut()" class="btn btn-outline btn-sm">Sign Out</button>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <div class="table-wrapper">
+                    <div style="padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color);">
+                        <h3>Registered Clients & Accounts</h3>
+                        <input type="text" class="form-control" style="width:260px;" placeholder="Search customer name or phone...">
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Client Name</th>
+                                <th>Company</th>
+                                <th>Contact Information</th>
+                                <th>Joined Date</th>
+                                <th>Account Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-customers-tbody">
+                            <!-- Dynamic Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Web SDK v10 -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initAdminCustomersRealtime();
+        });
+
+        function initAdminCustomersRealtime() {
+            const tbody = document.getElementById('admin-customers-tbody');
+            if (!tbody) return;
+
+            if (typeof firebaseDb !== 'undefined' && firebaseDb) {
+                firebaseDb.collection('users').where('role', '==', 'customer').onSnapshot(snapshot => {
+                    let clients = [];
+                    snapshot.forEach(doc => {
+                        clients.push({ id: doc.id, ...doc.data() });
+                    });
+                    renderCustomersTable(clients);
+                }, err => {
+                    console.warn('Customers listener notice:', err);
+                });
+            }
+        }
+
+        function renderCustomersTable(clients) {
+            const tbody = document.getElementById('admin-customers-tbody');
+            if (!tbody) return;
+
+            if (clients.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">No registered clients in database yet.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = clients.map(client => {
+                const joined = client.createdAt ? new Date(client.createdAt).toLocaleDateString('en-US', { month:'short', year:'numeric' }) : 'Recent';
+
+                return `
+                    <tr>
+                        <td>
+                            <strong style="display:block;">${client.fullName || 'Customer Account'}</strong>
+                            <span style="font-size:0.8rem; color:var(--text-muted);">${client.email}</span>
+                        </td>
+                        <td>${client.companyName || 'Independent'}</td>
+                        <td>
+                            <div>${client.email}</div>
+                            <div style="font-size:0.8rem; color:var(--text-muted);">${client.phone || 'No phone set'}</div>
+                        </td>
+                        <td>${joined}</td>
+                        <td><span class="status-badge ready">Active Client</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>

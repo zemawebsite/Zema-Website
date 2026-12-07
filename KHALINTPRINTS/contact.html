@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us & Support | Khalint Media & Prints</title>
+    <meta name="description" content="Get in touch with Khalint Media and Prints. Submit custom quote requests, office location inquiries, or general support messages.">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon">K</div>
+                <span>KHALINT <span style="color:var(--primary); font-weight:400;">PRINTS</span></span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="estimator.html" class="nav-link">Price Estimator</a>
+                <a href="portfolio.html" class="nav-link">Portfolio</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle Theme"></button>
+                <a href="login.html" class="nav-user-mobile-btn" title="Customer Portal Login"><i class="fa-solid fa-user"></i></a>
+                <a href="login.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+                <a href="estimator.html" class="btn btn-primary btn-sm">Get Instant Quote</a>
+                <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav-drawer">
+        <div style="background:var(--primary-light); border:1px solid var(--border-accent); border-radius:var(--radius-md); padding:1rem; text-align:center;">
+            <span style="font-size:0.85rem; color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Have an active order?</span>
+            <a href="login.html" class="btn btn-primary" style="width:100%;"><i class="fa-solid fa-user"></i> Customer Sign In / Register</a>
+        </div>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services & Catalogue</a>
+        <a href="estimator.html" class="nav-link">Instant Price Estimator</a>
+        <a href="portfolio.html" class="nav-link">Work Portfolio</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link active">Contact Us</a>
+        <div style="margin-top:auto; display:flex; flex-direction:column; gap:1rem;">
+            <a href="estimator.html" class="btn btn-secondary"><i class="fa-solid fa-calculator"></i> Calculate Instant Price</a>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <section class="section" style="padding-top: calc(var(--header-height) + 3rem); background: var(--bg-surface);">
+        <div class="container">
+            <div class="section-header" style="margin-bottom:0;">
+                <span class="tag">We're Here to Help</span>
+                <h1>Contact Khalint Media & Prints</h1>
+                <p>Have questions about custom sizes, bulk enterprise printing, or an active order? Drop us a message below.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form & Contact Details -->
+    <section class="section">
+        <div class="container">
+            <div class="hero-grid">
+                
+                <!-- Contact Info Panel -->
+                <div class="glass-card">
+                    <h3 style="margin-bottom:1.5rem;">Headquarters & Press Facility</h3>
+                    
+                    <div style="display:flex; flex-direction:column; gap:1.5rem;">
+                        <div style="display:flex; gap:1rem;">
+                            <div style="font-size:1.35rem; color:var(--primary);"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <strong>Address</strong>
+                                <p style="font-size:0.925rem;">Khalint Print Complex, Commercial Avenue, Ikeja / Marina, Lagos, Nigeria.</p>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:1rem;">
+                            <div style="font-size:1.35rem; color:var(--primary);"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <strong>Phone & Support Hotline</strong>
+                                <p style="font-size:0.925rem;">+234 (0) 800 KHALINT / +234 801 234 5678</p>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:1rem;">
+                            <div style="font-size:1.35rem; color:var(--primary);"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <strong>Email</strong>
+                                <p style="font-size:0.925rem;">support@khalint.com / orders@khalint.com</p>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:1rem;">
+                            <div style="font-size:1.35rem; color:var(--primary);"><i class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <strong>Working Hours</strong>
+                                <p style="font-size:0.925rem;">Monday – Saturday: 8:00 AM – 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Inquiry Form -->
+                <div class="glass-card">
+                    <h3 style="margin-bottom:1.5rem;">Send a Message or Quote Request</h3>
+                    
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                            <div class="form-group">
+                                <label class="form-label" for="contact-name">Full Name *</label>
+                                <input type="text" id="contact-name" class="form-control" required placeholder="e.g. John Okoro">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="contact-email">Email Address *</label>
+                                <input type="email" id="contact-email" class="form-control" required placeholder="john@example.com">
+                            </div>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                            <div class="form-group">
+                                <label class="form-label" for="contact-phone">Phone Number</label>
+                                <input type="tel" id="contact-phone" class="form-control" placeholder="+234 801 234 5678">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="contact-subject">Inquiry Type</label>
+                                <select id="contact-subject" class="form-control">
+                                    <option value="general">General Support</option>
+                                    <option value="custom_quote">Custom / Enterprise Print Quote</option>
+                                    <option value="order_status">Active Order Inquiry</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="contact-message">Message / Print Specs</label>
+                            <textarea id="contact-message" class="form-control" rows="5" required placeholder="Describe your print specifications, target quantity, or question..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Submit Message →</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand-logo">
+                        <div class="logo-icon">K</div>
+                        <span>KHALINT <span style="color:var(--primary); font-weight:400;">PRINTS</span></span>
+                    </a>
+                    <p>Khalint Media and Prints is Nigeria's premier digital printing and branding platform, providing instant price calculation, artwork proofing, and express nationwide delivery.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="services.html">Services Catalogue</a>
+                        <a href="estimator.html">Instant Price Estimator</a>
+                        <a href="portfolio.html">Work Showcase</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Client Services</h4>
+                    <div class="footer-links">
+                        <a href="login.html">Client Portal Sign In</a>
+                        <a href="customer/dashboard.html">Customer Dashboard</a>
+                        <a href="customer/new-order.html">Place New Order</a>
+                        <a href="admin/login.html">Staff & Admin Portal</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <div class="footer-links">
+                        <span><i class="fa-solid fa-location-dot" style="color:var(--primary);"></i> 14 Ikeja Way, Lagos, Nigeria</span>
+                        <span><i class="fa-solid fa-phone" style="color:var(--primary);"></i> +234 801 234 5678</span>
+                        <span><i class="fa-solid fa-envelope" style="color:var(--primary);"></i> hello@khalint.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Khalint Media and Prints. All rights reserved.</div>
+                <div style="display:flex; gap:1.5rem;">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="refund-policy.html">Refund Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast('Thank you! Your message has been sent. Our staff will respond shortly.', 'success');
+            document.getElementById('contact-form').reset();
+        }
+    </script>
+</body>
+</html>

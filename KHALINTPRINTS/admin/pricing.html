@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Configuration | Khalint Admin</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Admin Sidebar Navigation -->
+        <aside class="dashboard-sidebar" style="border-right-color:var(--border-accent);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="brand-logo">
+                    <div class="logo-icon" style="background:linear-gradient(135deg, var(--accent-blue) 0%, #2563EB 100%);">K</div>
+                    <span>KHALINT <span style="color:var(--accent-blue); font-weight:400;">ADMIN</span></span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i> Admin Overview
+                </a>
+                <a href="orders.html" class="sidebar-link">
+                    <i class="fa-solid fa-box"></i> Order Management
+                </a>
+                <a href="quotes.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-contract"></i> Custom Quotes
+                </a>
+                <a href="customers.html" class="sidebar-link">
+                    <i class="fa-solid fa-users"></i> Customers
+                </a>
+                <a href="pricing.html" class="sidebar-link active">
+                    <i class="fa-solid fa-tags"></i> Pricing Rules Config
+                </a>
+                <a href="invoices.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-invoice"></i> Invoices
+                </a>
+                <a href="chat.html" class="sidebar-link">
+                    <i class="fa-solid fa-comments"></i> Staff Chat Inbox
+                </a>
+                <a href="reports.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i> Revenue & Analytics
+                </a>
+                <a href="admins.html" class="sidebar-link">
+                    <i class="fa-solid fa-user-shield"></i> Staff & Admins
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget">
+                    <div class="user-avatar" style="background:rgba(59, 130, 246, 0.2); color:#60A5FA;">KS</div>
+                    <div class="user-info">
+                        <span class="user-name">Khalint Admin</span>
+                        <span class="user-role">Super Staff</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <h2 style="font-size:1.25rem;">No-Code Dynamic Pricing Engine Editor</h2>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <button class="theme-toggle" aria-label="Toggle Theme"></button>
+                    <button onclick="handleSignOut()" class="btn btn-outline btn-sm">Sign Out</button>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <!-- Add New Product Form Card -->
+                <div class="glass-card" style="margin-bottom:2rem; border-color:var(--border-accent);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem;">
+                        <h3 style="margin:0; display:flex; align-items:center; gap:0.5rem;"><i class="fa-solid fa-plus-circle" style="color:var(--primary);"></i> Add New Catalog Product / Service</h3>
+                        <span class="badge" style="background:rgba(245, 158, 11, 0.15); color:var(--primary);">Live Customer Catalog Sync</span>
+                    </div>
+
+                    <form onsubmit="handleAddNewProductSubmit(event)">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                            <div class="form-group">
+                                <label class="form-label" for="new-prod-name">Product / Service Title</label>
+                                <input type="text" id="new-prod-name" class="form-control" placeholder="e.g. Roll-Up Banner Stands (Luxury)" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="new-prod-category">Category</label>
+                                <select id="new-prod-category" class="form-control">
+                                    <option value="Stationery">Stationery</option>
+                                    <option value="Large Format">Large Format</option>
+                                    <option value="Marketing">Marketing & Branding</option>
+                                    <option value="Packaging">Branded Packaging</option>
+                                    <option value="Apparel">Corporate Apparel</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1rem;">
+                            <div class="form-group">
+                                <label class="form-label" for="new-prod-price">Base Unit Price (₦)</label>
+                                <input type="number" id="new-prod-price" class="form-control" placeholder="e.g. 15000" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="new-prod-min-qty">Min Order Quantity</label>
+                                <input type="number" id="new-prod-min-qty" class="form-control" value="1" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="new-prod-stock">Default Paper/Material Stock</label>
+                                <input type="text" id="new-prod-stock" class="form-control" placeholder="e.g. 220gsm Anti-Curl Banner Fabric">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:0.5rem;">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Publish New Product to Customer Portal →
+                        </button>
+                    </form>
+                </div>
+
+                <div class="glass-card" style="margin-bottom:2rem;">
+                    <h3 style="margin-bottom:0.5rem;">Edit Print Product Base Rules</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.5rem;">Changes made here instantly update the public Price Estimator and Customer Order Wizard calculations.</p>
+
+                    <div style="display:grid; grid-template-columns: 1fr 2fr; gap:2rem;">
+                        <!-- Select Product to Edit -->
+                        <div>
+                            <div class="form-group">
+                                <label class="form-label">Select Product Rule</label>
+                                <select id="edit-pricing-prod-select" class="form-control" onchange="loadProductRuleForm(this.value)">
+                                    <option value="biz_cards">Business Cards</option>
+                                    <option value="banners_sav">Flex Banners & SAV Vinyl</option>
+                                    <option value="flyers_brochures">Flyers & Leaflets</option>
+                                    <option value="custom_packaging">Custom Packaging</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Rule Inputs Form -->
+                        <form onsubmit="handleSavePricingRule(event)">
+                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="rule-base-price">Base Unit Price (NGN)</label>
+                                    <input type="number" id="rule-base-price" class="form-control" value="45" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="rule-min-qty">Minimum Order Quantity</label>
+                                    <input type="number" id="rule-min-qty" class="form-control" value="100" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="rule-paper-addon">Paper Stock Premium Add-on (NGN)</label>
+                                <input type="number" id="rule-paper-addon" class="form-control" value="15">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="rule-finish-addon">Special Finishing Add-on (NGN)</label>
+                                <input type="number" id="rule-finish-addon" class="form-control" value="20">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:1rem;">Update Live Pricing Rule →</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/pricing-engine.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            refreshAdminProductDropdown();
+        });
+
+        window.addEventListener('khalint_catalog_updated', () => {
+            refreshAdminProductDropdown();
+        });
+
+        function refreshAdminProductDropdown() {
+            const select = document.getElementById('edit-pricing-prod-select');
+            if (!select) return;
+
+            const catalog = KhalintPricingEngine.getCatalog();
+            const keys = Object.keys(catalog);
+
+            select.innerHTML = keys.map(k => `
+                <option value="${k}">${catalog[k].name} — ₦${catalog[k].baseUnitPrice.toLocaleString()}/unit (${catalog[k].category})</option>
+            `).join('');
+
+            if (keys.length > 0) {
+                loadProductRuleForm(select.value);
+            }
+        }
+
+        function loadProductRuleForm(prodId) {
+            const prod = KhalintPricingEngine.getProduct(prodId);
+            if (prod) {
+                document.getElementById('rule-base-price').value = prod.baseUnitPrice;
+                document.getElementById('rule-min-qty').value = prod.minQuantity;
+            }
+        }
+
+        function handleSavePricingRule(e) {
+            e.preventDefault();
+            const prodId = document.getElementById('edit-pricing-prod-select').value;
+            const basePrice = parseInt(document.getElementById('rule-base-price').value);
+            const minQty = parseInt(document.getElementById('rule-min-qty').value);
+
+            const prod = KhalintPricingEngine.getProduct(prodId);
+            if (prod) {
+                prod.baseUnitPrice = basePrice;
+                prod.minQuantity = minQty;
+                
+                // Save updated catalog
+                if (typeof KhalintPricingEngine.addProduct === 'function') {
+                    KhalintPricingEngine.addProduct(prod);
+                }
+
+                showToast(`Pricing rule for ${prod.name} updated! Estimator recalculated.`, 'success');
+                refreshAdminProductDropdown();
+            }
+        }
+
+        function handleAddNewProductSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-prod-name').value.trim();
+            const category = document.getElementById('new-prod-category').value;
+            const price = parseInt(document.getElementById('new-prod-price').value) || 100;
+            const minQty = parseInt(document.getElementById('new-prod-min-qty').value) || 1;
+            const defaultStock = document.getElementById('new-prod-stock').value.trim() || 'Standard High-Grade Material';
+
+            const created = KhalintPricingEngine.addProduct({
+                name: name,
+                category: category,
+                baseUnitPrice: price,
+                minQuantity: minQty,
+                defaultStockName: defaultStock
+            });
+
+            if (created) {
+                showToast(`Product "${created.name}" created & published to customer catalog!`, 'success');
+                e.target.reset();
+                refreshAdminProductDropdown();
+                document.getElementById('edit-pricing-prod-select').value = created.id;
+                loadProductRuleForm(created.id);
+            }
+        }
+    </script>
+</body>
+</html>

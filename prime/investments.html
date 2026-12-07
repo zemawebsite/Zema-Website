@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Investment Tiers &amp; Market Plans — Prime Pip</title>
+  
+  <!-- Primary SEO Meta Tags -->
+  <meta name="description" content="Explore institutional investment packages, quantitative carry trades, and automated liquidity yield tiers denominated strictly in USD on Prime Pip." />
+  <meta name="keywords" content="Prime Pip investment packages, crypto staking, forex arbitrage, growth fund, capital preservation, daily ROI, automated yields" />
+  <meta name="author" content="Prime Pip" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://prime-pip.firebaseapp.com/investments.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://prime-pip.firebaseapp.com/investments.html" />
+  <meta property="og:title" content="Investment Tiers &amp; Market Plans — Prime Pip" />
+  <meta property="og:description" content="Deploy capital into quantitative algorithmic strategies with daily compounding accruals." />
+  <meta property="og:image" content="https://prime-pip.firebaseapp.com/image/primepip.jpeg" />
+  <meta property="og:site_name" content="Prime Pip" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://prime-pip.firebaseapp.com/investments.html" />
+  <meta name="twitter:title" content="Investment Tiers — Prime Pip" />
+  <meta name="twitter:description" content="Explore quantitative carry trades and institutional market plans." />
+  <meta name="twitter:image" content="https://prime-pip.firebaseapp.com/image/primepip.jpeg" />
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/jpeg" href="image/primepip.jpeg" />
+  <link rel="apple-touch-icon" href="image/primepip.jpeg" />
+
+  <!-- Progressive Web App Details -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0A2540" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Prime Pip" />
+  <meta name="application-name" content="Prime Pip" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <link rel="stylesheet" href="global.css" />
+  
+  <!-- Firebase SDK via CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="sticky-header" id="main-header"></header>
+
+    <main style="padding: 16px; display:flex; flex-direction:column; gap:20px;">
+      
+      <!-- Copywriting Hero Card -->
+      <div class="glass-card glass-card-accent" style="padding:22px; text-align:center;">
+        <span class="badge badge-cyan" style="margin-bottom:8px;">Quantitative Asset Management</span>
+        <h1 style="font-size:1.65rem; font-weight:800; letter-spacing:-0.5px; margin-bottom:8px;">
+          Institutional Yield Tiers
+        </h1>
+        <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.5;">
+          Deploy capital into automated quantitative strategies. 
+          Daily ROI dividends accrue straight to your portfolio in USD with full principal redemption upon maturity.
+        </p>
+
+        <!-- Live Performance Metrics -->
+        <div style="display:flex; justify-content:space-around; margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.1);">
+          <div>
+            <div style="font-size:1.15rem; font-weight:800; color:var(--accent-light-blue);">99.4%</div>
+            <div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Execution Rate</div>
+          </div>
+          <div>
+            <div style="font-size:1.15rem; font-weight:800; color:var(--success);">Up to 3.0%</div>
+            <div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Daily Accrual</div>
+          </div>
+          <div>
+            <div style="font-size:1.15rem; font-weight:800; color:#fff;">USD ($)</div>
+            <div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Base Currency</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Compound ROI & Yield Projection Calculator (Item 3) -->
+      <div class="glass-card" style="padding:22px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
+          <div>
+            <span style="font-size:0.72rem; font-weight:700; color:var(--accent-light-blue); text-transform:uppercase; letter-spacing:0.5px;">Compound Yield Simulator</span>
+            <h2 style="font-size:1.25rem; font-weight:800; margin-top:2px;">ROI &amp; Yield Calculator</h2>
+          </div>
+          <span class="badge badge-success">Daily Accrual</span>
+        </div>
+
+        <!-- Principal Slider -->
+        <div style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+            <span style="font-size:0.8rem; font-weight:600; color:var(--text-secondary);">Allocated Capital (USD)</span>
+            <span id="calc-capital-display" class="tabular-nums" style="font-size:1.35rem; font-weight:800; color:#fff;">$25,000.00</span>
+          </div>
+          <input type="range" class="calc-slider" id="calc-range" min="1000" max="250000" step="1000" value="25000" oninput="onCalcSliderChange(this.value)" />
+          
+          <!-- Preset Amount Quick Pills -->
+          <div class="calc-pill-group" style="margin-top:10px;">
+            <button type="button" class="calc-pill" onclick="setCalcCapital(5000)">$5,000</button>
+            <button type="button" class="calc-pill" onclick="setCalcCapital(10000)">$10,000</button>
+            <button type="button" class="calc-pill active" id="pill-cap-25k" onclick="setCalcCapital(25000)">$25,000</button>
+            <button type="button" class="calc-pill" onclick="setCalcCapital(50000)">$50,000</button>
+            <button type="button" class="calc-pill" onclick="setCalcCapital(100000)">$100,000</button>
+            <button type="button" class="calc-pill" onclick="setCalcCapital(250000)">$250,000</button>
+          </div>
+        </div>
+
+        <!-- Duration Selectors -->
+        <div style="margin-bottom:16px;">
+          <div style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); margin-bottom:6px;">Contract Tenure (Days)</div>
+          <div class="calc-pill-group" id="calc-duration-pills">
+            <button type="button" class="calc-pill" data-days="14" onclick="setCalcDuration(14, this)">14 Days</button>
+            <button type="button" class="calc-pill active" data-days="30" onclick="setCalcDuration(30, this)">30 Days</button>
+            <button type="button" class="calc-pill" data-days="45" onclick="setCalcDuration(45, this)">45 Days</button>
+            <button type="button" class="calc-pill" data-days="60" onclick="setCalcDuration(60, this)">60 Days</button>
+            <button type="button" class="calc-pill" data-days="90" onclick="setCalcDuration(90, this)">90 Days</button>
+          </div>
+        </div>
+
+        <!-- Daily ROI Yield Selector -->
+        <div style="margin-bottom:18px;">
+          <div style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); margin-bottom:6px;">Daily Yield Rate</div>
+          <div class="calc-pill-group" id="calc-roi-pills">
+            <button type="button" class="calc-pill" data-roi="1.5" onclick="setCalcRoi(1.5, this)">1.5% / day</button>
+            <button type="button" class="calc-pill active" data-roi="2.0" onclick="setCalcRoi(2.0, this)">2.0% / day</button>
+            <button type="button" class="calc-pill" data-roi="2.5" onclick="setCalcRoi(2.5, this)">2.5% / day</button>
+            <button type="button" class="calc-pill" data-roi="3.0" onclick="setCalcRoi(3.0, this)">3.0% / day</button>
+          </div>
+        </div>
+
+        <!-- Projected Return Breakdown Grid -->
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; background:rgba(255,255,255,0.04); border-radius:12px; padding:12px; margin-bottom:16px;">
+          <div>
+            <div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Daily Accrual</div>
+            <div id="calc-daily-accrual" class="tabular-nums" style="font-weight:700; font-size:0.95rem; color:var(--accent-light-blue); margin-top:2px;">+$500.00</div>
+          </div>
+          <div>
+            <div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Total Yield</div>
+            <div id="calc-total-yield" class="tabular-nums" style="font-weight:700; font-size:0.95rem; color:var(--success); margin-top:2px;">+$15,000.00</div>
+          </div>
+          <div>
+            <div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Maturity Value</div>
+            <div id="calc-maturity-val" class="tabular-nums" style="font-weight:800; font-size:0.95rem; color:#fff; margin-top:2px;">$40,000.00</div>
+          </div>
+        </div>
+
+        <!-- Fast CTA Button -->
+        <button type="button" class="btn-primary btn-block" onclick="lockCalculatorAllocation()">
+          Lock Projected Allocation
+        </button>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:4px;" id="filter-chips">
+        <button class="badge badge-cyan" style="padding:8px 16px; cursor:pointer; font-size:0.75rem;" onclick="filterPlans('all', this)">All Categories</button>
+        <button class="badge badge-secondary" style="padding:8px 16px; cursor:pointer; font-size:0.75rem; background:rgba(255,255,255,0.06); color:#fff;" onclick="filterPlans('Cryptocurrency', this)">Cryptocurrency</button>
+        <button class="badge badge-secondary" style="padding:8px 16px; cursor:pointer; font-size:0.75rem; background:rgba(255,255,255,0.06); color:#fff;" onclick="filterPlans('Forex', this)">Forex</button>
+        <button class="badge badge-secondary" style="padding:8px 16px; cursor:pointer; font-size:0.75rem; background:rgba(255,255,255,0.06); color:#fff;" onclick="filterPlans('Hybrid', this)">Hybrid</button>
+      </div>
+
+      <!-- Live Dynamic Plans Container -->
+      <div id="plans-container" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="skeleton skeleton-card" style="height:140px;"></div>
+        <div class="skeleton skeleton-card" style="height:140px;"></div>
+      </div>
+
+      <!-- Sticky Allocation Trigger CTA -->
+      <div class="glass-card" style="border:var(--glass-border-accent); background:rgba(10, 37, 64, 0.95); position:sticky; bottom:84px; z-index:90;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:0.72rem; font-weight:700; color:var(--accent-light-blue); text-transform:uppercase;">Flagship Strategy</div>
+            <div id="sticky-plan-title" style="font-weight:800; font-size:0.95rem;">PrimePepe Sticks Growth Fund</div>
+          </div>
+          <button class="btn-primary" style="padding:10px 16px; font-size:0.85rem;" onclick="triggerFlagshipInvest()">
+            Allocate Capital
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav"></nav>
+  </div>
+
+  <script>
+    let activeUser = null;
+    let loadedPlans = [];
+    let currentFilter = 'all';
+
+    // ── Interactive Compound Calculator State (Item 3) ──
+    let calcState = {
+      capital: 25000,
+      duration: 30,
+      dailyRoi: 2.0
+    };
+
+    function updateCalculator() {
+      const dailyAccrual = calcState.capital * (calcState.dailyRoi / 100);
+      const totalYield = dailyAccrual * calcState.duration;
+      const maturityVal = calcState.capital + totalYield;
+
+      const capEl = document.getElementById('calc-capital-display');
+      const dailyEl = document.getElementById('calc-daily-accrual');
+      const yieldEl = document.getElementById('calc-total-yield');
+      const matEl = document.getElementById('calc-maturity-val');
+
+      if (capEl) capEl.textContent = App.formatUSD(calcState.capital);
+      if (dailyEl) dailyEl.textContent = '+' + App.formatUSD(dailyAccrual);
+      if (yieldEl) yieldEl.textContent = '+' + App.formatUSD(totalYield);
+      if (matEl) matEl.textContent = App.formatUSD(maturityVal);
+    }
+
+    function onCalcSliderChange(val) {
+      calcState.capital = Number(val) || 1000;
+      updateCalculator();
+    }
+
+    function setCalcCapital(val) {
+      calcState.capital = Number(val);
+      const slider = document.getElementById('calc-range');
+      if (slider) slider.value = val;
+      updateCalculator();
+    }
+
+    function setCalcDuration(days, btn) {
+      calcState.duration = Number(days);
+      document.querySelectorAll('#calc-duration-pills .calc-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateCalculator();
+    }
+
+    function setCalcRoi(roi, btn) {
+      calcState.dailyRoi = Number(roi);
+      document.querySelectorAll('#calc-roi-pills .calc-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateCalculator();
+    }
+
+    function lockCalculatorAllocation() {
+      // Find the best fitting plan for the chosen tenure/amount or default to flagship
+      let matchedPlan = loadedPlans.find(p => p.duration_days === calcState.duration && calcState.capital >= p.min_amount);
+      if (!matchedPlan) {
+        matchedPlan = loadedPlans.find(p => calcState.capital >= p.min_amount) || loadedPlans[0];
+      }
+      if (matchedPlan) {
+        openAllocationModal(matchedPlan.id, calcState.capital);
+      } else {
+        App.showToast("Please choose an available plan from the directory below.", "info");
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      activeUser = await App.requireAuth();
+      if (!activeUser) return;
+
+      App.renderHeader('Market Tiers');
+      App.renderBottomNav('invest');
+
+      updateCalculator();
+      initRealtimePlans();
+    });
+
+    // ── Live Firestore Plans onSnapshot Listener ──
+    function initRealtimePlans() {
+      if (!window.db) return;
+
+      window.db.collection('plans')
+        .where('status', '==', 'active')
+        .onSnapshot((snapshot) => {
+          loadedPlans = [];
+          snapshot.forEach(doc => {
+            loadedPlans.push({ id: doc.id, ...doc.data() });
+          });
+
+          renderPlansList();
+          console.info("Firestore live plans synchronized:", loadedPlans.length);
+        }, (err) => {
+          console.warn("Plans listener notice:", err.message);
+        });
+    }
+
+    function renderPlansList() {
+      const container = document.getElementById('plans-container');
+      const filtered = currentFilter === 'all' 
+        ? loadedPlans 
+        : loadedPlans.filter(p => (p.category || '').toLowerCase() === currentFilter.toLowerCase());
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="glass-card-light" style="text-align:center; padding:28px;">
+            <p style="color:var(--text-secondary); font-size:0.85rem;">No active tiers found under this category.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const title = p.title || p.name || 'Investment Tier';
+        const roi = p.roi_percentage !== undefined ? p.roi_percentage : p.daily_roi;
+
+        return `
+          <div class="glass-card" style="border:${p.featured ? 'var(--glass-border-accent)' : 'var(--glass-border)'};">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+              <div>
+                <span style="font-size:0.72rem; font-weight:700; color:var(--accent-light-blue); text-transform:uppercase;">${p.category || 'Trading Tier'}</span>
+                <h3 style="font-size:1.15rem; font-weight:800; margin-top:2px;">${title}</h3>
+              </div>
+              <span class="badge badge-success" style="font-size:0.8rem;">+${roi}% / Day</span>
+            </div>
+
+            <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.45; margin-bottom:14px;">
+              ${p.description || 'Institutional quantitative fund.'}
+            </p>
+
+            <!-- Specifications -->
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; background:rgba(255,255,255,0.04); border-radius:12px; padding:10px; margin-bottom:16px;">
+              <div>
+                <div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Contract Term</div>
+                <div style="font-weight:700; font-size:0.9rem;">${p.duration_days} Days</div>
+              </div>
+              <div>
+                <div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Min. Entry</div>
+                <div style="font-weight:700; font-size:0.9rem;">${App.formatUSD(p.min_amount)}</div>
+              </div>
+              <div>
+                <div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Total Expected</div>
+                <div style="font-weight:800; font-size:0.9rem; color:var(--success);">${(roi * p.duration_days).toFixed(1)}%</div>
+              </div>
+            </div>
+
+            <button class="btn-primary btn-block" onclick="openAllocationModal('${p.id}')">
+              Allocate Position
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterPlans(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('#filter-chips button').forEach(b => {
+        b.className = 'badge badge-secondary';
+        b.style.background = 'rgba(255,255,255,0.06)';
+        b.style.color = '#fff';
+      });
+      btn.className = 'badge badge-cyan';
+      btn.style.background = 'rgba(56, 189, 248, 0.12)';
+      btn.style.color = 'var(--accent-light-blue)';
+      renderPlansList();
+    }
+
+    // ── Capital Allocation Modal ──
+    async function openAllocationModal(planId, prefillAmount) {
+      const plan = loadedPlans.find(p => p.id === planId) || loadedPlans[0];
+      if (!plan) return;
+
+      const title = plan.title || plan.name || 'Tier';
+      const roi = plan.roi_percentage !== undefined ? plan.roi_percentage : plan.daily_roi;
+      const initialAmount = prefillAmount && prefillAmount >= plan.min_amount ? prefillAmount : plan.min_amount;
+
+      let liquidBalance = 0;
+      try {
+        const walletSnap = await window.db.collection('wallets').doc(activeUser.uid).get();
+        if (walletSnap.exists) {
+          liquidBalance = Number(walletSnap.data().wallet_balance) || 0;
+        }
+      } catch (_) {}
+
+      App.openModal(`Allocate into ${title}`, `
+        <form onsubmit="handleAllocationSubmit(event, '${plan.id}')" style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,102,255,0.12); border:1px solid rgba(0,102,255,0.25); border-radius:12px; padding:12px;">
+            <div>
+              <span style="font-size:0.75rem; color:var(--text-secondary);">Available Liquid Cash (USD)</span>
+              <div style="font-size:1.15rem; font-weight:800; color:#fff;">${App.formatUSD(liquidBalance)}</div>
+            </div>
+            <span class="badge badge-success">+${roi}% / Day</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Capital Allocation Amount (USD)</label>
+            <input type="number" id="alloc-amount" class="form-input" 
+                   min="${plan.min_amount}" max="${plan.max_amount || 10000000}" 
+                   value="${initialAmount}" step="500" required
+                   oninput="recalcExpectedReturn(this.value, ${roi}, ${plan.duration_days})" />
+            <small style="color:var(--text-muted); font-size:0.75rem; margin-top:4px;">
+              Minimum Entry: ${App.formatUSD(plan.min_amount)} • Maximum: ${App.formatUSD(plan.max_amount || 10000000)}
+            </small>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.04); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem; color:var(--text-secondary);">Projected Return (${plan.duration_days} Days):</span>
+            <strong id="expected-yield" style="font-size:1.1rem; color:var(--success);">
+              ${App.formatUSD(initialAmount * (roi / 100) * plan.duration_days)}
+            </strong>
+          </div>
+
+          <button type="submit" id="confirm-alloc-btn" class="btn-primary btn-block" style="margin-top:6px;">
+            Confirm &amp; Lock Position
+          </button>
+        </form>
+      `);
+    }
+
+    function recalcExpectedReturn(val, dailyRoi, days) {
+      const amount = Number(val) || 0;
+      const profit = amount * (dailyRoi / 100) * days;
+      const el = document.getElementById('expected-yield');
+      if (el) el.textContent = App.formatUSD(profit);
+    }
+
+    async function handleAllocationSubmit(e, planId) {
+      e.preventDefault();
+      const amount = Number(document.getElementById('alloc-amount').value);
+      const plan = loadedPlans.find(p => p.id === planId);
+      const title = plan.title || plan.name || 'Tier';
+      const roi = plan.roi_percentage !== undefined ? plan.roi_percentage : plan.daily_roi;
+      const btn = document.getElementById('confirm-alloc-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'Transacting…';
+
+      try {
+        const walletRef = window.db.collection('wallets').doc(activeUser.uid);
+        const walletSnap = await walletRef.get();
+        const liquid = walletSnap.exists ? Number(walletSnap.data().wallet_balance) || 0 : 0;
+
+        if (amount > liquid) {
+          App.showToast("Insufficient liquid balance. Please fund your wallet.", "error");
+          btn.disabled = false;
+          btn.textContent = 'Confirm & Lock Position';
+          return;
+        }
+
+        // Atomic update of user wallet in Firestore
+        await walletRef.update({
+          wallet_balance: firebase.firestore.FieldValue.increment(-amount),
+          invested_balance: firebase.firestore.FieldValue.increment(amount),
+          updated_at: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        // Compute end date
+        const startDate = new Date();
+        const endDate = new Date(startDate.getTime() + (plan.duration_days * 86400000));
+
+        // Record investment document in Cloud Firestore (aligned with schema: id, uid, plan_name, amount_invested, daily_roi, status, start_date, end_date)
+        const invRef = window.db.collection('investments').doc();
+        await invRef.set({
+          id: invRef.id,
+          uid: activeUser.uid,
+          user_id: activeUser.uid,
+          plan_name: title,
+          amount_invested: amount,
+          daily_roi: roi,
+          duration_days: plan.duration_days,
+          start_date: firebase.firestore.FieldValue.serverTimestamp(),
+          end_date: firebase.firestore.Timestamp.fromDate(endDate),
+          status: 'active'
+        });
+
+        // Record transaction audit record
+        await window.db.collection('transactions').add({
+          uid: activeUser.uid,
+          user_email: activeUser.email,
+          type: 'investment',
+          amount: amount,
+          plan_name: title,
+          status: 'completed',
+          reference: 'INV-' + Date.now(),
+          created_at: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        App.showToast(`Successfully allocated ${App.formatUSD(amount)} into ${title}.`, "success");
+        App.closeModal();
+        setTimeout(() => window.location.replace('index.html'), 700);
+
+      } catch (err) {
+        App.showToast("Allocation failed: " + err.message, "error");
+        btn.disabled = false;
+        btn.textContent = 'Confirm & Lock Position';
+      }
+    }
+
+    function triggerFlagshipInvest() {
+      const flagship = loadedPlans.find(p => (p.category || '').toLowerCase() === 'hybrid') || loadedPlans[0];
+      if (flagship) openAllocationModal(flagship.id);
+    }
+
+    window.filterPlans = filterPlans;
+    window.openAllocationModal = openAllocationModal;
+    window.recalcExpectedReturn = recalcExpectedReturn;
+    window.handleAllocationSubmit = handleAllocationSubmit;
+    window.triggerFlagshipInvest = triggerFlagshipInvest;
+    window.onCalcSliderChange = onCalcSliderChange;
+    window.setCalcCapital = setCalcCapital;
+    window.setCalcDuration = setCalcDuration;
+    window.setCalcRoi = setCalcRoi;
+    window.lockCalculatorAllocation = lockCalculatorAllocation;
+  </script>
+</body>
+</html>

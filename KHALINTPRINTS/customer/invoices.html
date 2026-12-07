@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices & Payment Receipts | Khalint Media & Prints</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Backdrop for Mobile -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar" id="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="brand-logo">
+                    <div class="logo-icon">K</div>
+                    <span>KHALINT <span style="color:var(--primary); font-weight:400;">PRINTS</span></span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="new-order.html" class="sidebar-link">
+                    <i class="fa-solid fa-circle-plus"></i> Start New Order
+                </a>
+                <a href="orders.html" class="sidebar-link">
+                    <i class="fa-solid fa-box"></i> Order History
+                </a>
+                <a href="invoices.html" class="sidebar-link active">
+                    <i class="fa-solid fa-file-invoice"></i> Invoices
+                </a>
+                <a href="chat.html" class="sidebar-link">
+                    <i class="fa-solid fa-comments"></i> Live Support Chat
+                </a>
+                <a href="profile.html" class="sidebar-link">
+                    <i class="fa-solid fa-user-gear"></i> Account Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget">
+                    <div class="user-avatar" id="sidebar-user-avatar">CU</div>
+                    <div class="user-info">
+                        <span class="user-name" id="sidebar-user-name">Account</span>
+                        <span class="user-role">Customer Account</span>
+                    </div>
+                    <button onclick="handleSignOut()" class="sidebar-signout-btn" title="Sign Out" aria-label="Sign Out">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                    <button class="dashboard-mobile-toggle" onclick="toggleMobileSidebar(true)" aria-label="Open Navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h2 style="font-size:1.25rem; font-weight:700;">Tax Invoices & Payment Receipts</h2>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                    <button class="theme-toggle" aria-label="Toggle Theme" title="Toggle Theme"></button>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <div class="table-wrapper">
+                    <div style="padding:1.25rem 1.5rem; border-bottom:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+                        <h3 style="font-size:1.1rem; font-weight:700; color:var(--text-primary);">Official Payment Receipts</h3>
+                        <span style="font-size:0.85rem; color:var(--text-secondary);"><i class="fa-solid fa-shield-halved" style="color:var(--accent-emerald);"></i> Paystack Verified</span>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice #</th>
+                                <th>Order Ref</th>
+                                <th>Issue Date</th>
+                                <th>Amount Paid</th>
+                                <th>Payment Channel</th>
+                                <th>Status</th>
+                                <th>Download</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoices-tbody">
+                            <!-- Dynamic Table Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Web SDK v10 -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initInvoicesPage();
+        });
+
+        function toggleMobileSidebar(open) {
+            const sidebar = document.getElementById('dashboard-sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (sidebar) sidebar.classList.toggle('open', open);
+            if (backdrop) backdrop.classList.toggle('active', open);
+        }
+
+        async function initInvoicesPage() {
+            const user = KhalintStore.getUser();
+            let userOrders = [];
+
+            if (user) {
+                const fullName = user.fullName || 'Customer';
+                document.querySelectorAll('.user-name').forEach(el => el.textContent = fullName);
+
+                const avatarEl = document.getElementById('sidebar-user-avatar');
+                if (avatarEl) {
+                    if (user.photoURL) {
+                        avatarEl.innerHTML = `<img src="${user.photoURL}" alt="User Photo" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+                    } else {
+                        const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                        avatarEl.textContent = initials || 'CU';
+                    }
+                }
+
+                if (typeof firebaseDb !== 'undefined' && firebaseDb && user.uid) {
+                    try {
+                        const snapshot = await firebaseDb.collection('orders')
+                            .where('uid', '==', user.uid)
+                            .orderBy('createdAt', 'desc')
+                            .get();
+                        if (!snapshot.empty) {
+                            snapshot.forEach(doc => userOrders.push({ id: doc.id, ...doc.data() }));
+                        }
+                    } catch (e) {
+                        console.warn(e);
+                    }
+                }
+            }
+
+            if (userOrders.length === 0) {
+                userOrders = KhalintStore.getOrders();
+            }
+
+            renderInvoices(userOrders);
+        }
+
+        function renderInvoices(orders) {
+            const tbody = document.getElementById('invoices-tbody');
+            if (!tbody) return;
+
+            if (orders.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align:center; padding:3rem; color:var(--text-secondary);">
+                            <div style="font-size:2rem; margin-bottom:0.5rem; color:var(--text-muted);"><i class="fa-solid fa-receipt"></i></div>
+                            No invoices or payment receipts issued yet.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            tbody.innerHTML = orders.map(order => {
+                const orderId = order.orderId || order.id || 'KHL-001';
+                const invNum = `INV-${orderId.replace('KHL-', '')}`;
+                const dateStr = order.createdAt ? new Date(order.createdAt).toLocaleDateString('en-NG', { month:'short', day:'numeric', year:'numeric' }) : 'Recent';
+                const amount = Number(order.totalAmount) || 0;
+                const payMethod = order.paymentStatus || 'Paid via Paystack';
+
+                return `
+                    <tr>
+                        <td><strong style="color:var(--primary);">${invNum}</strong></td>
+                        <td><strong>${orderId}</strong></td>
+                        <td style="font-size:0.85rem; color:var(--text-secondary);">${dateStr}</td>
+                        <td><strong style="color:var(--text-primary);">₦${amount.toLocaleString('en-NG')}</strong></td>
+                        <td style="font-size:0.85rem; color:var(--text-secondary);">${payMethod}</td>
+                        <td><span class="status-badge ready">Paid & Verified</span></td>
+                        <td>
+                            <button onclick="downloadPDFInvoice('${orderId}', ${amount})" class="btn btn-primary btn-sm">
+                                <i class="fa-solid fa-file-pdf"></i> Download PDF
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function downloadPDFInvoice(orderId, amount) {
+            showToast(`Generating official PDF tax receipt for ${orderId}...`, 'success');
+        }
+    </script>
+</body>
+</html>

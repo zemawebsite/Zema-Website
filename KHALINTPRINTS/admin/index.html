@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Overview | Khalint Media & Prints</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Admin Sidebar Navigation -->
+        <aside class="dashboard-sidebar" style="border-right-color:var(--border-accent);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="brand-logo">
+                    <div class="logo-icon" style="background:linear-gradient(135deg, var(--accent-blue) 0%, #2563EB 100%);">K</div>
+                    <span>KHALINT <span style="color:var(--accent-blue); font-weight:400;">ADMIN</span></span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-link active">
+                    <i class="fa-solid fa-chart-pie"></i> Admin Overview
+                </a>
+                <a href="orders.html" class="sidebar-link">
+                    <i class="fa-solid fa-box"></i> Order Management
+                </a>
+                <a href="quotes.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-contract"></i> Custom Quotes
+                </a>
+                <a href="customers.html" class="sidebar-link">
+                    <i class="fa-solid fa-users"></i> Customers
+                </a>
+                <a href="pricing.html" class="sidebar-link">
+                    <i class="fa-solid fa-tags"></i> Pricing Rules Config
+                </a>
+                <a href="invoices.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-invoice"></i> Invoices
+                </a>
+                <a href="chat.html" class="sidebar-link">
+                    <i class="fa-solid fa-comments"></i> Staff Chat Inbox
+                </a>
+                <a href="reports.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i> Revenue & Analytics
+                </a>
+                <a href="admins.html" class="sidebar-link">
+                    <i class="fa-solid fa-user-shield"></i> Staff & Admins
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget">
+                    <div class="user-avatar" style="background:rgba(59, 130, 246, 0.2); color:#60A5FA;">KS</div>
+                    <div class="user-info">
+                        <span class="user-name">Khalint Admin</span>
+                        <span class="user-role">Super Staff</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <h2 style="font-size:1.25rem;">Admin Management Overview</h2>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <span class="badge" style="background:rgba(16, 185, 129, 0.15); color:#34D399;">Press Facility Live</span>
+                    <button class="theme-toggle" aria-label="Toggle Theme"></button>
+                    <button onclick="handleSignOut()" class="btn btn-outline btn-sm">Sign Out</button>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <!-- Admin Stat Metrics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <div class="title">Total Revenue (Month)</div>
+                            <div class="value" id="stat-admin-revenue">₦0</div>
+                        </div>
+                        <div class="stat-icon" style="background:var(--primary-light); color:var(--primary);"><i class="fa-solid fa-sack-dollar"></i></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <div class="title">Orders in Production</div>
+                            <div class="value" id="stat-admin-production">0 Jobs</div>
+                        </div>
+                        <div class="stat-icon" style="background:rgba(59, 130, 246, 0.15); color:#60A5FA;"><i class="fa-solid fa-gears"></i></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <div class="title">Pending Quotes</div>
+                            <div class="value" id="stat-admin-quotes">0 Requests</div>
+                        </div>
+                        <div class="stat-icon" style="background:rgba(245, 158, 11, 0.15); color:#FBBF24;"><i class="fa-solid fa-file-signature"></i></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <div class="title">Registered Clients</div>
+                            <div class="value" id="stat-admin-clients">0</div>
+                        </div>
+                        <div class="stat-icon" style="background:rgba(16, 185, 129, 0.15); color:#34D399;"><i class="fa-solid fa-users"></i></div>
+                    </div>
+                </div>
+
+                <!-- Orders Needing Attention -->
+                <div class="table-wrapper" style="margin-bottom:2rem;">
+                    <div style="padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color);">
+                        <h3>Recent Orders & Production Queue</h3>
+                        <a href="orders.html" class="btn btn-primary btn-sm">Manage All Orders →</a>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Product Specs</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Pipeline Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-overview-tbody">
+                            <!-- Dynamic Rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Web SDK v10 -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initAdminOverviewRealtime();
+        });
+
+        function initAdminOverviewRealtime() {
+            if (typeof firebaseDb !== 'undefined' && firebaseDb) {
+                // 1. Live Orders Subscription
+                firebaseDb.collection('orders').onSnapshot(snapshot => {
+                    let orders = [];
+                    let totalRev = 0;
+                    let inProdCount = 0;
+
+                    snapshot.forEach(doc => {
+                        const data = doc.data();
+                        const orderObj = { id: doc.id, ...data };
+                        orders.push(orderObj);
+
+                        totalRev += (Number(data.totalAmount) || 0);
+                        const st = (data.status || '').toLowerCase();
+                        if (st !== 'dispatched' && st !== 'completed') {
+                            inProdCount++;
+                        }
+                    });
+
+                    document.getElementById('stat-admin-revenue').innerText = `₦${totalRev.toLocaleString('en-NG')}`;
+                    document.getElementById('stat-admin-production').innerText = `${inProdCount} Jobs`;
+                    renderOverviewTable(orders);
+                }, err => console.warn('Overview orders notice:', err));
+
+                // 2. Live Quotes Subscription
+                firebaseDb.collection('quotes').onSnapshot(snapshot => {
+                    const count = snapshot.size || 0;
+                    document.getElementById('stat-admin-quotes').innerText = `${count} Requests`;
+                }, err => console.warn('Overview quotes notice:', err));
+
+                // 3. Live Customers Subscription
+                firebaseDb.collection('users').where('role', '==', 'customer').onSnapshot(snapshot => {
+                    const count = snapshot.size || 0;
+                    document.getElementById('stat-admin-clients').innerText = `${count}`;
+                }, err => console.warn('Overview users notice:', err));
+
+            } else {
+                // Fallback to local store
+                const orders = KhalintStore.getOrders();
+                renderOverviewTable(orders);
+            }
+        }
+
+        function renderOverviewTable(orders) {
+            const tbody = document.getElementById('admin-overview-tbody');
+            if (!tbody) return;
+
+            if (orders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted);">No active orders in database.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = orders.slice(0, 8).map(order => {
+                const oid = order.orderId || order.id || 'KHL-001';
+                const st = (order.status || 'received').toLowerCase();
+
+                return `
+                    <tr>
+                        <td><strong>${oid}</strong></td>
+                        <td>${order.customerName || 'Customer'}</td>
+                        <td>
+                            <div style="font-weight:600;">${order.productName || 'Custom Print'}</div>
+                            <div style="font-size:0.8rem; color:var(--text-muted);">${order.paperStock || 'Standard'} (${order.size || 'Standard'})</div>
+                        </td>
+                        <td>${order.quantity || 100}</td>
+                        <td><strong>₦${(Number(order.totalAmount) || 0).toLocaleString('en-NG')}</strong></td>
+                        <td><span class="status-badge ${st}">${st.replace(/_/g, ' ')}</span></td>
+                        <td>
+                            <a href="orders.html" class="btn btn-outline btn-sm">Update Status</a>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>

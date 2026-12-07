@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Access — Secure Sign In | WEALTHY KITCHEN</title>
+  <meta name="description" content="Restricted administrator sign-in for WEALTHY KITCHEN Studio.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0d070a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/admin-login.css">
+</head>
+<body>
+  <main class="al-stage">
+    <section class="al-card" aria-labelledby="alTitle">
+      <div class="al-header">
+        <a class="al-brand" href="../index.html">
+          <span class="al-mark">W</span>
+          <span class="al-brand-name">WEALTHY KITCHEN <small>STUDIO</small></span>
+        </a>
+      </div>
+
+      <div class="al-headings">
+        <span class="eyebrow">Control room</span>
+        <h1 id="alTitle">Admin <em>access.</em></h1>
+        <p class="al-sub">Sign in to manage kitchen orders, products, and operations.</p>
+      </div>
+
+      <div class="al-feedback" id="alFeedback" role="alert" aria-live="assertive" hidden></div>
+
+      <form id="adminLoginForm" novalidate autocomplete="on">
+        <label class="al-field">
+          <span>Admin email</span>
+          <div class="al-input">
+            <i class="fa-regular fa-envelope al-field-icon"></i>
+            <input id="alEmail" type="email" autocomplete="username" spellcheck="false" placeholder="admin@foodies.ng" required>
+          </div>
+        </label>
+        <label class="al-field">
+          <span>Password</span>
+          <div class="al-input">
+            <i class="fa-solid fa-lock al-field-icon"></i>
+            <input id="alPassword" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" id="alToggle" class="al-toggle-btn" aria-label="Show password" title="Show password">
+              <i class="fa-solid fa-eye" id="alToggleIcon"></i>
+            </button>
+          </div>
+        </label>
+        <button class="al-submit" id="alSubmit" type="submit"><span>Authenticate</span><i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+
+      <div class="al-foot">
+        <span><i class="fa-solid fa-shield-halved"></i> Session ends when tab closes</span>
+        <a href="../index.html"><i class="fa-solid fa-arrow-left"></i> Back to store</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../js/admin/login.js"></script>
+</body>
+</html>

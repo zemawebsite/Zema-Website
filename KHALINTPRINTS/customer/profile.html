@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings & Profile | Khalint Media & Prints</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        .input-icon-group {
+            position: relative;
+            width: 100%;
+        }
+        .input-icon-group i.input-left-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .input-icon-group .form-control {
+            padding-left: 2.75rem !important;
+            background: var(--bg-main) !important;
+            color: var(--text-primary) !important;
+            border: 1px solid var(--border-color-light) !important;
+            height: 48px;
+            font-size: 0.925rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Backdrop for Mobile -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar" id="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="brand-logo">
+                    <div class="logo-icon">K</div>
+                    <span>KHALINT <span style="color:var(--primary); font-weight:400;">PRINTS</span></span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="new-order.html" class="sidebar-link">
+                    <i class="fa-solid fa-circle-plus"></i> Start New Order
+                </a>
+                <a href="orders.html" class="sidebar-link">
+                    <i class="fa-solid fa-box"></i> Order History
+                </a>
+                <a href="invoices.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-invoice"></i> Invoices
+                </a>
+                <a href="chat.html" class="sidebar-link">
+                    <i class="fa-solid fa-comments"></i> Live Support Chat
+                </a>
+                <a href="profile.html" class="sidebar-link active">
+                    <i class="fa-solid fa-user-gear"></i> Account Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget">
+                    <div class="user-avatar" id="sidebar-user-avatar">CU</div>
+                    <div class="user-info">
+                        <span class="user-name" id="sidebar-user-name">Account</span>
+                        <span class="user-role">Customer Account</span>
+                    </div>
+                    <button onclick="handleSignOut()" class="sidebar-signout-btn" title="Sign Out" aria-label="Sign Out">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                    <button class="dashboard-mobile-toggle" onclick="toggleMobileSidebar(true)" aria-label="Open Navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h2 style="font-size:1.25rem; font-weight:700;">Account Settings & Customer Profile</h2>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                    <button class="theme-toggle" aria-label="Toggle Theme" title="Toggle Theme"></button>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <!-- Profile Header Banner with Avatar -->
+                <div class="glass-card" style="margin-bottom:2rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; padding:1.5rem 2rem;">
+                    <div style="display:flex; align-items:center; gap:1.25rem;">
+                        <div class="user-avatar profile-avatar-box" id="profile-main-avatar" style="width:72px; height:72px; font-size:1.75rem; border:2px solid var(--primary);">CU</div>
+                        <div>
+                            <h3 style="font-size:1.35rem; font-weight:800; margin-bottom:0.2rem; color:var(--text-primary);" id="profile-display-name">Customer Account</h3>
+                            <p style="font-size:0.875rem; color:var(--text-secondary); margin:0;" id="profile-display-email"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:2rem;">
+                    <!-- Personal Info Form -->
+                    <div class="glass-card">
+                        <h3 style="margin-bottom:1.5rem; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem; font-size:1.1rem; font-weight:700; color:var(--text-primary);">Personal Information</h3>
+
+                        <form onsubmit="handleSaveProfile(event)">
+                            <div class="form-group" style="margin-bottom:1.25rem;">
+                                <label class="form-label" for="prof-fullname" style="color:var(--text-primary); font-weight:600; font-size:0.875rem; margin-bottom:0.4rem; display:block;">Full Name *</label>
+                                <div class="input-icon-group">
+                                    <i class="fa-solid fa-user input-left-icon"></i>
+                                    <input type="text" id="prof-fullname" class="form-control" required placeholder="Jane Doe">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:1.25rem;">
+                                <label class="form-label" for="prof-email" style="color:var(--text-primary); font-weight:600; font-size:0.875rem; margin-bottom:0.4rem; display:block;">Email Address (Primary)</label>
+                                <div class="input-icon-group">
+                                    <i class="fa-solid fa-envelope input-left-icon"></i>
+                                    <input type="email" id="prof-email" class="form-control" readonly style="opacity:0.85; cursor:not-allowed;" title="Primary login email cannot be changed directly">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:1.25rem;">
+                                <label class="form-label" for="prof-phone" style="color:var(--text-primary); font-weight:600; font-size:0.875rem; margin-bottom:0.4rem; display:block;">Phone Number *</label>
+                                <div class="input-icon-group">
+                                    <i class="fa-solid fa-phone input-left-icon"></i>
+                                    <input type="tel" id="prof-phone" class="form-control" required placeholder="+234 801 234 5678">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:1.5rem;">
+                                <label class="form-label" for="prof-company" style="color:var(--text-primary); font-weight:600; font-size:0.875rem; margin-bottom:0.4rem; display:block;">Company / Brand Name</label>
+                                <div class="input-icon-group">
+                                    <i class="fa-solid fa-building input-left-icon"></i>
+                                    <input type="text" id="prof-company" class="form-control" placeholder="Acme Enterprise Ltd">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg" style="width:100%; height:48px;"><i class="fa-solid fa-floppy-disk"></i> Save Profile Settings</button>
+                        </form>
+                    </div>
+
+                    <!-- Saved Delivery Addresses -->
+                    <div class="glass-card">
+                        <h3 style="margin-bottom:1.5rem; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem; font-size:1.1rem; font-weight:700; color:var(--text-primary);">Saved Delivery Address</h3>
+
+                        <div style="display:flex; flex-direction:column; gap:1rem; margin-bottom:1.5rem;">
+                            <div style="background:var(--bg-main); padding:1.25rem; border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                                    <strong style="color:var(--text-primary); font-size:0.95rem;"><i class="fa-solid fa-location-dot" style="color:var(--primary);"></i> Primary Office Address</strong>
+                                    <span class="badge" style="background:var(--primary-light); color:var(--primary); font-weight:700; padding:0.25rem 0.6rem; border-radius:var(--radius-full); font-size:0.75rem;">Default</span>
+                                </div>
+                                <p style="font-size:0.875rem; color:var(--text-secondary); line-height:1.5;" id="prof-address-text">14 Broad Street, Marina, Ikeja, Lagos, Nigeria.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:1.25rem;">
+                            <label class="form-label" for="prof-address-input" style="color:var(--text-primary); font-weight:600; font-size:0.875rem; margin-bottom:0.4rem; display:block;">Update Delivery Address</label>
+                            <textarea id="prof-address-input" class="form-control" rows="3" placeholder="Enter your full street address, city, and state for express delivery..."></textarea>
+                        </div>
+
+                        <button onclick="handleSaveAddress()" class="btn btn-outline" style="width:100%; height:44px;"><i class="fa-solid fa-map-pin"></i> Save Delivery Address</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Web SDK v10 -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initProfilePage();
+        });
+
+        function toggleMobileSidebar(open) {
+            const sidebar = document.getElementById('dashboard-sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (sidebar) sidebar.classList.toggle('open', open);
+            if (backdrop) backdrop.classList.toggle('active', open);
+        }
+
+        async function initProfilePage() {
+            const u = KhalintStore.getUser();
+            if (!u) return;
+
+            document.getElementById('prof-fullname').value = u.fullName || '';
+            document.getElementById('prof-email').value = u.email || '';
+            document.getElementById('prof-phone').value = u.phone || '';
+            document.getElementById('prof-company').value = u.companyName || '';
+            
+            if (u.address) {
+                document.getElementById('prof-address-text').textContent = u.address;
+                document.getElementById('prof-address-input').value = u.address;
+            }
+
+            document.querySelectorAll('.user-name').forEach(el => el.textContent = u.fullName || 'Customer');
+            
+            const nameHeader = document.getElementById('profile-display-name');
+            const emailHeader = document.getElementById('profile-display-email');
+            if (nameHeader) nameHeader.textContent = u.fullName || 'Customer Account';
+            if (emailHeader) emailHeader.textContent = u.email || '';
+
+            if (typeof syncGlobalUserAvatar === 'function') {
+                syncGlobalUserAvatar();
+            }
+        }
+
+        async function handleSaveProfile(e) {
+            e.preventDefault();
+            const u = KhalintStore.getUser() || {};
+            u.fullName = document.getElementById('prof-fullname').value.trim();
+            u.phone = document.getElementById('prof-phone').value.trim();
+            u.companyName = document.getElementById('prof-company').value.trim();
+
+            KhalintStore.setUser(u);
+
+            if (typeof firebaseDb !== 'undefined' && firebaseDb && u.uid) {
+                try {
+                    await firebaseDb.collection('users').doc(u.uid).set({
+                        fullName: u.fullName,
+                        phone: u.phone,
+                        companyName: u.companyName
+                    }, { merge: true });
+                } catch (err) {
+                    console.warn('Firestore update warning:', err);
+                }
+            }
+
+            showToast('Account profile saved successfully!', 'success');
+            initProfilePage();
+        }
+
+        async function handleSaveAddress() {
+            const addr = document.getElementById('prof-address-input').value.trim();
+            if (!addr) {
+                showToast('Please enter a valid address', 'error');
+                return;
+            }
+
+            const u = KhalintStore.getUser() || {};
+            u.address = addr;
+            KhalintStore.setUser(u);
+
+            if (typeof firebaseDb !== 'undefined' && firebaseDb && u.uid) {
+                try {
+                    await firebaseDb.collection('users').doc(u.uid).set({ address: addr }, { merge: true });
+                } catch (err) {
+                    console.warn('Firestore update warning:', err);
+                }
+            }
+
+            document.getElementById('prof-address-text').textContent = addr;
+            showToast('Delivery address updated!', 'success');
+        }
+    </script>
+</body>
+</html>

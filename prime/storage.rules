@@ -1,0 +1,36 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        ('email' in request.auth.token) &&
+        (request.auth.token.email == 'admin@primepip.com' ||
+         request.auth.token.email.matches('(?i)^admin@primepip\\.com$'));
+    }
+
+    // User profile avatar pictures
+    match /avatars/{userId}/{allPaths=**} {
+      // Public read for profile avatars across dashboards and transactions
+      allow read: if true;
+      
+      // Only the account owner or master administrator can upload avatars
+      // Capped at 5MB and restricted to standard image formats (JPEG, PNG, WebP)
+      allow write: if (isOwner(userId) || isAdmin())
+                   && request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+      
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+  }
+}
+
+

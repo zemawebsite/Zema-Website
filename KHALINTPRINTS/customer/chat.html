@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Chat Support | Khalint Media & Prints</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Backdrop for Mobile -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar" id="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="brand-logo">
+                    <div class="logo-icon">K</div>
+                    <span>KHALINT <span style="color:var(--primary); font-weight:400;">PRINTS</span></span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="new-order.html" class="sidebar-link">
+                    <i class="fa-solid fa-circle-plus"></i> Start New Order
+                </a>
+                <a href="orders.html" class="sidebar-link">
+                    <i class="fa-solid fa-box"></i> Order History
+                </a>
+                <a href="invoices.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-invoice"></i> Invoices
+                </a>
+                <a href="chat.html" class="sidebar-link active">
+                    <i class="fa-solid fa-comments"></i> Live Support Chat
+                </a>
+                <a href="profile.html" class="sidebar-link">
+                    <i class="fa-solid fa-user-gear"></i> Account Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget">
+                    <div class="user-avatar" id="sidebar-user-avatar">CU</div>
+                    <div class="user-info">
+                        <span class="user-name" id="sidebar-user-name">Account</span>
+                        <span class="user-role">Customer Account</span>
+                    </div>
+                    <button onclick="handleSignOut()" class="sidebar-signout-btn" title="Sign Out" aria-label="Sign Out">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                    <button class="dashboard-mobile-toggle" onclick="toggleMobileSidebar(true)" aria-label="Open Navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h2 style="font-size:1.25rem; font-weight:700;">Live Chat & Prepress Support</h2>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                    <button class="theme-toggle" aria-label="Toggle Theme" title="Toggle Theme"></button>
+                </div>
+            </header>
+
+            <div class="dashboard-body" style="display:flex; flex-direction:column; height:calc(100vh - var(--header-height) - 4rem);">
+                <div class="glass-card" style="display:flex; flex-direction:column; flex-grow:1; min-height:0; padding:1.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:1rem; margin-bottom:1rem;">
+                        <div style="display:flex; gap:0.75rem; align-items:center;">
+                            <div style="width:42px; height:42px; border-radius:50%; background:var(--primary); color:#0B0F17; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem;">K</div>
+                            <div>
+                                <strong style="color:var(--text-primary); font-size:1rem;">Khalint Print Studio & Prepress Team</strong>
+                                <div style="font-size:0.8rem; color:var(--accent-emerald); font-weight:600;"><i class="fa-solid fa-circle"></i> Online (Prepress & Press Operators Ready)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages List -->
+                    <div id="general-chat-stream" style="flex-grow:1; overflow-y:auto; display:flex; flex-direction:column; gap:1rem; padding-right:0.5rem;">
+                        <div style="background:var(--bg-main); padding:1rem 1.25rem; border-radius:var(--radius-md); border:1px solid var(--border-color); max-width:75%;">
+                            <div style="font-size:0.8rem; color:var(--primary); font-weight:700;">Khalint Studio Prepress Support</div>
+                            <p style="margin-top:0.25rem; color:var(--text-primary); font-size:0.9rem;">Welcome to Khalint Live Support! How can our prepress technicians or customer specialists assist you today?</p>
+                            <span style="font-size:0.7rem; color:var(--text-secondary); display:block; margin-top:0.35rem;">Today, 09:00 AM</span>
+                        </div>
+                    </div>
+
+                    <!-- Input Bar -->
+                    <form onsubmit="handleSendGeneralMessage(event)" style="display:flex; gap:0.75rem; margin-top:1rem;">
+                        <input type="text" id="gen-chat-input" class="form-control" placeholder="Type your message or inquiry..." required style="flex-grow:1; height:48px;">
+                        <button type="submit" class="btn btn-primary" style="height:48px; padding:0 1.5rem;"><i class="fa-solid fa-paper-plane"></i> Send</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Web SDK v10 -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initChatPage();
+        });
+
+        function toggleMobileSidebar(open) {
+            const sidebar = document.getElementById('dashboard-sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (sidebar) sidebar.classList.toggle('open', open);
+            if (backdrop) backdrop.classList.toggle('active', open);
+        }
+
+        function initChatPage() {
+            const user = KhalintStore.getUser();
+            if (user) {
+                const fullName = user.fullName || 'Customer';
+                document.querySelectorAll('.user-name').forEach(el => el.textContent = fullName);
+
+                const avatarEl = document.getElementById('sidebar-user-avatar');
+                if (avatarEl) {
+                    if (user.photoURL) {
+                        avatarEl.innerHTML = `<img src="${user.photoURL}" alt="User Photo" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+                    } else {
+                        const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                        avatarEl.textContent = initials || 'CU';
+                    }
+                }
+            }
+        }
+
+        function handleSendGeneralMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('gen-chat-input');
+            const txt = input.value.trim();
+            if (!txt) return;
+
+            const user = KhalintStore.getUser();
+            const userName = user ? user.fullName : 'Customer';
+
+            const stream = document.getElementById('general-chat-stream');
+            const userMsg = document.createElement('div');
+            userMsg.style.cssText = 'background:var(--primary-light); border:1px solid var(--border-accent); padding:1rem 1.25rem; border-radius:var(--radius-md); max-width:75%; align-self:flex-end;';
+            userMsg.innerHTML = `
+                <div style="font-size:0.8rem; color:var(--text-primary); font-weight:700;">You (${userName})</div>
+                <p style="margin-top:0.25rem; color:var(--text-primary); font-size:0.9rem;">${txt}</p>
+                <span style="font-size:0.7rem; color:var(--text-secondary); display:block; margin-top:0.35rem;">Just now</span>
+            `;
+            stream.appendChild(userMsg);
+            stream.scrollTop = stream.scrollHeight;
+            input.value = '';
+
+            setTimeout(() => {
+                const reply = document.createElement('div');
+                reply.style.cssText = 'background:var(--bg-main); padding:1rem 1.25rem; border-radius:var(--radius-md); border:1px solid var(--border-color); max-width:75%;';
+                reply.innerHTML = `
+                    <div style="font-size:0.8rem; color:var(--primary); font-weight:700;">Khalint Studio Prepress Support</div>
+                    <p style="margin-top:0.25rem; color:var(--text-primary); font-size:0.9rem;">Thank you for your message! Our prepress specialist has been notified and will assist you shortly.</p>
+                    <span style="font-size:0.7rem; color:var(--text-secondary); display:block; margin-top:0.35rem;">Just now</span>
+                `;
+                stream.appendChild(reply);
+                stream.scrollTop = stream.scrollHeight;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

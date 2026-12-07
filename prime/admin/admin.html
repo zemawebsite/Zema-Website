@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>System Administration — Prime Pip</title>
+  
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="icon" type="image/jpeg" href="../image/primepip.jpeg" />
+  <link rel="apple-touch-icon" href="../image/primepip.jpeg" />
+
+  <!-- Administrative Web App Theme -->
+  <meta name="theme-color" content="#0A2540" />
+
+  <link rel="stylesheet" href="../global.css" />
+  <style>
+    .admin-layout {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 24px 16px 80px;
+    }
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+    }
+    table.data-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+    table.data-table th {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      padding: 14px 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    table.data-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+    table.data-table tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .admin-tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .admin-tab-btn.active {
+      background: var(--secondary-electric-blue);
+      border-color: var(--accent-light-blue);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+  
+  <!-- Firebase SDK via CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+  <script src="../firebase-config.js"></script>
+  <script src="../app.js"></script>
+  <script src="admin.js"></script>
+</head>
+<body>
+
+  <div class="admin-layout">
+    
+    <!-- Top Administrative Header -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--glass-border); flex-wrap:wrap; gap:12px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img src="../image/primepip.jpeg" alt="PrimePip" style="width:40px; height:40px; border-radius:10px; object-fit:cover; border:1px solid var(--accent-light-blue);" onerror="this.src='https://placehold.co/40x40/0066FF/ffffff?text=PP'" />
+        <div>
+          <h1 style="font-size:1.25rem; font-weight:800; letter-spacing:-0.3px;">Executive Management Console</h1>
+          <span style="font-size:0.75rem; color:var(--accent-light-blue); font-weight:700;">Live Cloud Firestore Integration</span>
+        </div>
+      </div>
+      
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem; background:rgba(0,102,255,0.15); border-color:var(--accent-light-blue);" onclick="exportDatabaseJSON()">
+          Export Database (JSON)
+        </button>
+        <button class="btn-primary" style="padding:8px 14px; font-size:0.8rem;" onclick="triggerPlatformYieldDistribution()">
+          Distribute Daily Dividends
+        </button>
+        <a href="../index.html" class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;">Launch Client App</a>
+        <button class="btn-danger" style="padding:8px 14px; font-size:0.8rem;" onclick="adminLogout()">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Real-time KPI Metric Cards -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:24px;">
+      <div class="glass-card">
+        <span style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Registered Investors</span>
+        <div id="stat-total-users" style="font-size:1.8rem; font-weight:800; color:#fff; margin-top:4px;">0</div>
+        <span style="font-size:0.75rem; color:var(--success);">Real-time Cloud Users</span>
+      </div>
+
+      <div class="glass-card">
+        <span style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Active Platform Capital</span>
+        <div id="stat-total-capital" style="font-size:1.8rem; font-weight:800; color:var(--accent-light-blue); margin-top:4px;">$0.00</div>
+        <span style="font-size:0.75rem; color:var(--text-secondary);">Principal locked in contracts</span>
+      </div>
+
+      <div class="glass-card">
+        <span style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Live Trading Plans</span>
+        <div id="stat-total-plans" style="font-size:1.8rem; font-weight:800; color:var(--success); margin-top:4px;">0</div>
+        <span style="font-size:0.75rem; color:var(--text-secondary);">Active market contracts</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tab Switchers -->
+    <div style="display:flex; gap:10px; margin-bottom:20px; overflow-x:auto;">
+      <button class="admin-tab-btn active" id="tab-users-btn" onclick="switchTab('users')">Investor Management</button>
+      <button class="admin-tab-btn" id="tab-plans-btn" onclick="switchTab('plans')">Market Plans (CRUD)</button>
+      <button class="admin-tab-btn" id="tab-investments-btn" onclick="switchTab('investments')">Live Positions Oversight</button>
+    </div>
+
+    <!-- SECTION 1: INVESTOR MANAGEMENT -->
+    <section id="section-users" class="glass-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="font-size:1.1rem; font-weight:800;">Investor Directory &amp; Wallet Balances</h2>
+          <p style="font-size:0.8rem; color:var(--text-secondary);">Manage account credentials, adjust liquid balances, or remove profiles.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="user-search-input" class="form-input" placeholder="Search investor email/name..." oninput="filterUsers(this.value)" style="width:200px; padding:7px 12px; font-size:0.8rem;" />
+          <button class="btn-primary" style="padding:8px 16px; font-size:0.8rem;" onclick="openAddUserModal()">+ Add Investor</button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Investor Name / UID</th>
+              <th>Email Address</th>
+              <th>Liquid Balance</th>
+              <th>Invested Capital</th>
+              <th>Role</th>
+              <th>Registered</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PLAN MANAGEMENT (CRUD) -->
+    <section id="section-plans" class="glass-card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="font-size:1.1rem; font-weight:800;">Market Plan Management (CRUD)</h2>
+          <p style="font-size:0.8rem; color:var(--text-secondary);">Create, modify, and delete investment tiers. Updates reflect instantly on user client devices.</p>
+        </div>
+        <button class="btn-primary" style="padding:8px 16px; font-size:0.82rem;" onclick="openCreatePlanModal()">+ Create New Tier</button>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Plan Identifier</th>
+              <th>Category</th>
+              <th>Daily ROI</th>
+              <th>Contract Term</th>
+              <th>Min. Entry</th>
+              <th>Max. Entry</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="plans-tbody">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INVESTMENT OVERSIGHT -->
+    <section id="section-investments" class="glass-card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h2 style="font-size:1.1rem; font-weight:800;">Active Market Position Oversight</h2>
+          <p style="font-size:0.8rem; color:var(--text-secondary);">Audit locked principal, yield rates, and contract durations in real-time.</p>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Investor Account</th>
+              <th>Subscribed Tier</th>
+              <th>Principal Locked (USD)</th>
+              <th>Daily Yield</th>
+              <th>Tenure</th>
+              <th>Commenced</th>
+              <th>Contract Status</th>
+            </tr>
+          </thead>
+          <tbody id="investments-tbody">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>

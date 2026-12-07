@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instant Price Estimator | Khalint Media & Prints</title>
+    <meta name="description" content="Calculate real-time prices for business cards, flex banners, flyers, and custom packaging. No hidden fees, instant breakdown.">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon">K</div>
+                <span>KHALINT <span style="color:var(--primary); font-weight:400;">PRINTS</span></span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="estimator.html" class="nav-link active">Price Estimator</a>
+                <a href="portfolio.html" class="nav-link">Portfolio</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle Theme"></button>
+                <a href="login.html" class="nav-user-mobile-btn" title="Customer Portal Login"><i class="fa-solid fa-user"></i></a>
+                <a href="login.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+                <a href="estimator.html" class="btn btn-primary btn-sm">Get Instant Quote</a>
+                <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav-drawer">
+        <div style="background:var(--primary-light); border:1px solid var(--border-accent); border-radius:var(--radius-md); padding:1rem; text-align:center;">
+            <span style="font-size:0.85rem; color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Have an active order?</span>
+            <a href="login.html" class="btn btn-primary" style="width:100%;"><i class="fa-solid fa-user"></i> Customer Sign In / Register</a>
+        </div>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services & Catalogue</a>
+        <a href="estimator.html" class="nav-link active">Instant Price Estimator</a>
+        <a href="portfolio.html" class="nav-link">Work Portfolio</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <div style="margin-top:auto; display:flex; flex-direction:column; gap:1rem;">
+            <a href="estimator.html" class="btn btn-secondary"><i class="fa-solid fa-calculator"></i> Calculate Instant Price</a>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <section class="section" style="padding-top: calc(var(--header-height) + 3rem); background: var(--bg-surface);">
+        <div class="container">
+            <div class="section-header" style="margin-bottom:0;">
+                <span class="tag">No Registration Required to Test</span>
+                <h1>Instant Print Cost Calculator</h1>
+                <p>Configure product specs, select finishes, and see your exact pricing update live in real-time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Estimator Tool Layout -->
+    <section class="section">
+        <div class="container">
+            <div class="hero-grid" style="align-items:start;">
+                
+                <!-- Left Options Builder -->
+                <div class="glass-card">
+                    <h3 style="margin-bottom:1.5rem; border-bottom:1px solid var(--border-color); padding-bottom:1rem;">1. Select Print Specifications</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="est-product-select">Product Category</label>
+                        <select id="est-product-select" class="form-control">
+                            <option value="biz_cards">Business Cards (Standard / Square / Velvet / Gold Foil)</option>
+                            <option value="banners_sav">Flex Banners & SAV Vinyl Prints (Large Format)</option>
+                            <option value="flyers_brochures">Flyers, Leaflets & Brochures</option>
+                            <option value="custom_packaging">Custom Branded Packaging & Boxes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="est-qty-input">Quantity (Units)</label>
+                        <input type="number" id="est-qty-input" class="form-control" value="500" min="100" step="50">
+                        <span style="font-size:0.8rem; color:var(--text-muted); margin-top:0.25rem;">Higher quantities unlock automatic tier discounts up to 40% off.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Dimensions / Size Option</label>
+                        <div id="est-size-container" class="spec-selector-grid"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Paper Stock & Material Thickness</label>
+                        <div id="est-paper-container" class="spec-selector-grid"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Special Finishing Add-ons</label>
+                        <div id="est-finishing-container" class="spec-selector-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Right Live Pricing Summary -->
+                <div class="estimator-summary-panel">
+                    <h3>Summary Breakdown</h3>
+                    
+                    <div class="summary-row">
+                        <span>Unit Base Cost</span>
+                        <strong id="est-unit-cost">₦45/unit</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="est-subtotal">₦22,500</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Estimated VAT (7.5%)</span>
+                        <strong id="est-vat">₦1,688</strong>
+                    </div>
+
+                    <div id="est-discount-badge" class="badge" style="display:none; width:100%; text-align:center; padding:0.5rem; margin:1rem 0; background:rgba(16, 185, 129, 0.15); color:#34D399; border:1px solid rgba(16, 185, 129, 0.3);">
+                        Bulk Savings Applied
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Estimated Total</span>
+                        <div id="est-grand-total" class="grand-price">₦24,188</div>
+                    </div>
+
+                    <div style="margin-top:2rem; display:flex; flex-direction:column; gap:1rem;">
+                        <a href="login.html?action=convert_order" class="btn btn-primary btn-lg" style="width:100%;">
+                            Convert to Live Order →
+                        </a>
+                        <a href="contact.html?type=custom_spec" class="btn btn-outline btn-sm" style="text-align:center;">
+                            Need Custom Specs? Request Quote
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand-logo">
+                        <div class="logo-icon">K</div>
+                        <span>KHALINT <span style="color:var(--primary); font-weight:400;">PRINTS</span></span>
+                    </a>
+                    <p>Khalint Media and Prints is Nigeria's premier digital printing and branding platform, providing instant price calculation, artwork proofing, and express nationwide delivery.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="services.html">Services Catalogue</a>
+                        <a href="estimator.html">Instant Price Estimator</a>
+                        <a href="portfolio.html">Work Showcase</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Client Services</h4>
+                    <div class="footer-links">
+                        <a href="login.html">Client Portal Sign In</a>
+                        <a href="customer/dashboard.html">Customer Dashboard</a>
+                        <a href="customer/new-order.html">Place New Order</a>
+                        <a href="admin/login.html">Staff & Admin Portal</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <div class="footer-links">
+                        <span><i class="fa-solid fa-location-dot" style="color:var(--primary);"></i> 14 Ikeja Way, Lagos, Nigeria</span>
+                        <span><i class="fa-solid fa-phone" style="color:var(--primary);"></i> +234 801 234 5678</span>
+                        <span><i class="fa-solid fa-envelope" style="color:var(--primary);"></i> hello@khalint.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Khalint Media and Prints. All rights reserved.</div>
+                <div style="display:flex; gap:1.5rem;">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="refund-policy.html">Refund Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/pricing-engine.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/estimator-ui.js"></script>
+</body>
+</html>

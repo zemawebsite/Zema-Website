@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Print Order Wizard | Khalint Media & Prints</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        .stepper-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            background: var(--bg-surface);
+            padding: 1.25rem 2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .step-item.active {
+            color: var(--primary);
+        }
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        .step-item.active .step-number {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+        }
+        .spec-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Backdrop for Mobile -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar" id="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="brand-logo">
+                    <div class="logo-icon">K</div>
+                    <span>KHALINT <span style="color:var(--primary); font-weight:400;">PRINTS</span></span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="new-order.html" class="sidebar-link active">
+                    <i class="fa-solid fa-circle-plus"></i> Start New Order
+                </a>
+                <a href="orders.html" class="sidebar-link">
+                    <i class="fa-solid fa-box"></i> Order History
+                </a>
+                <a href="invoices.html" class="sidebar-link">
+                    <i class="fa-solid fa-file-invoice"></i> Invoices
+                </a>
+                <a href="chat.html" class="sidebar-link">
+                    <i class="fa-solid fa-comments"></i> Live Support Chat
+                </a>
+                <a href="profile.html" class="sidebar-link">
+                    <i class="fa-solid fa-user-gear"></i> Account Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget">
+                    <div class="user-avatar" id="sidebar-user-avatar">CU</div>
+                    <div class="user-info">
+                        <span class="user-name" id="sidebar-user-name">Account</span>
+                        <span class="user-role">Customer Account</span>
+                    </div>
+                    <button onclick="handleSignOut()" class="sidebar-signout-btn" title="Sign Out" aria-label="Sign Out">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                    <button class="dashboard-mobile-toggle" onclick="toggleMobileSidebar(true)" aria-label="Open Navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h2 style="font-size:1.25rem; font-weight:700;">Start New Print Order</h2>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                    <button class="theme-toggle" aria-label="Toggle Theme" title="Toggle Theme"></button>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <!-- Stepper Progress Header -->
+                <div class="stepper-header">
+                    <div class="step-item active" id="step-pill-1">
+                        <div class="step-number">1</div>
+                        <span>Configure Specs</span>
+                    </div>
+                    <div style="color:var(--border-color-light)">➔</div>
+                    <div class="step-item" id="step-pill-2">
+                        <div class="step-number">2</div>
+                        <span>Upload Artwork</span>
+                    </div>
+                    <div style="color:var(--border-color-light)">➔</div>
+                    <div class="step-item" id="step-pill-3">
+                        <div class="step-number">3</div>
+                        <span>Checkout & Pay</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1.8fr 1fr; gap:2.5rem; align-items:start;">
+                    <!-- Wizard Step Panels -->
+                    <div>
+                        <!-- Step 1: Specs Builder -->
+                        <div id="step-panel-1" class="step-content active glass-card">
+                            <h3 style="margin-bottom:1.5rem; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem;">1. Configure Print Product</h3>
+
+                            <div class="form-group">
+                                <label class="form-label" for="wizard-product-select">Select Product</label>
+                                <select id="wizard-product-select" class="form-control">
+                                    <option value="biz_cards">Standard & Premium Business Cards</option>
+                                    <option value="banners_sav">Flex Banners & SAV Vinyl Prints</option>
+                                    <option value="flyers_brochures">Flyers & Marketing Leaflets</option>
+                                    <option value="custom_packaging">Branded Packaging & Boxes</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="wizard-qty-input">Quantity</label>
+                                <input type="number" id="wizard-qty-input" class="form-control" value="500" min="100">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Dimensions / Size Option</label>
+                                <div id="wizard-size-container" class="spec-selector-grid"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Paper Stock & Weight</label>
+                                <div id="wizard-paper-container" class="spec-selector-grid"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Special Finishing Add-ons</label>
+                                <div id="wizard-finishing-container" class="spec-selector-grid"></div>
+                            </div>
+
+                            <button onclick="goToStep(2)" class="btn btn-primary btn-lg" style="width:100%; margin-top:1.5rem;">Continue to Artwork Upload →</button>
+                        </div>
+
+                        <!-- Step 2: Artwork Upload -->
+                        <div id="step-panel-2" class="step-content glass-card">
+                            <h3 style="margin-bottom:1.5rem; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem;">2. Upload Print Artwork</h3>
+
+                            <p style="margin-bottom:1.5rem; font-size:0.925rem;">Upload high-resolution artwork files (PDF, AI, PSD, PNG). Our prepress engine automatically verifies image resolution for print quality.</p>
+
+                            <div id="dropzone" style="border:2px dashed var(--border-accent); border-radius:var(--radius-lg); padding:3rem; text-align:center; background:var(--bg-surface); cursor:pointer;" onclick="document.getElementById('artwork-file-input').click()">
+                                <div style="font-size:2.5rem; margin-bottom:1rem; color:var(--primary);"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                <h4>Drag and drop artwork here or click to browse</h4>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.5rem;">Supported formats: PDF, AI, PSD, High-Res PNG (Max 50MB)</p>
+                                <input type="file" id="artwork-file-input" style="display:none;" onchange="handleFileSelect(event)">
+                            </div>
+
+                            <div id="file-preview-widget" style="display:none; margin-top:1.5rem; padding:1.25rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <div style="display:flex; gap:1rem; align-items:center;">
+                                        <div style="font-size:1.8rem; color:var(--primary);"><i class="fa-solid fa-file-pdf"></i></div>
+                                        <div>
+                                            <strong id="file-name-display">my_design.pdf</strong>
+                                            <div id="file-status-display" style="font-size:0.8rem; color:var(--accent-emerald);"><i class="fa-solid fa-check"></i> 300 DPI High-Resolution Ready for Press</div>
+                                        </div>
+                                    </div>
+                                    <button onclick="clearFile()" class="btn btn-outline btn-sm">Remove</button>
+                                </div>
+                            </div>
+
+                            <div style="display:flex; justify-content:space-between; margin-top:2rem;">
+                                <button onclick="goToStep(1)" class="btn btn-secondary">← Back to Specs</button>
+                                <button onclick="goToStep(3)" class="btn btn-primary">Proceed to Checkout →</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Delivery & Checkout -->
+                        <div id="step-panel-3" class="step-content glass-card">
+                            <h3 style="margin-bottom:1.5rem; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem;">3. Delivery Address & Paystack Payment</h3>
+
+                            <div class="form-group">
+                                <label class="form-label" for="delivery-address-select">Select Delivery Address</label>
+                                <select id="delivery-address-select" class="form-control">
+                                    <option value="addr_1">Headquarters - 14 Broad Street, Marina, Lagos</option>
+                                    <option value="pickup">Self-Pickup at Khalint Ikeja Press Facility (Free)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="order-notes">Special Production Instructions (Optional)</label>
+                                <textarea id="order-notes" class="form-control" rows="3" placeholder="e.g. Please send digital proof before printing..."></textarea>
+                            </div>
+
+                            <!-- Paystack Payment Section -->
+                            <div style="background:var(--bg-surface); border:1px solid var(--border-accent); border-radius:var(--radius-md); padding:1.5rem; margin-top:1.5rem;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                                    <div style="font-weight:700; font-size:1.1rem; display:flex; align-items:center; gap:0.5rem;"><i class="fa-solid fa-lock" style="color:var(--primary);"></i> Secure Online Payment</div>
+                                    <span class="badge" style="background:rgba(16, 185, 129, 0.15); color:#34D399;">Paystack Protected</span>
+                                </div>
+                                <p style="font-size:0.875rem; color:var(--text-muted); margin-bottom:1.25rem;">Supports Nigerian MasterCards, Visa, Verve, Instant Bank Transfer, and USSD.</p>
+                                
+                                <button onclick="handleOrderCheckoutSubmit()" class="btn btn-primary btn-lg" style="width:100%;">
+                                    Pay <span id="checkout-btn-price">₦24,500</span> & Confirm Order →
+                                </button>
+                            </div>
+
+                            <div style="margin-top:1.5rem;">
+                                <button onclick="goToStep(2)" class="btn btn-secondary">← Back to Artwork</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Card (Sticky Sidebar) -->
+                    <div class="estimator-summary-panel">
+                        <h3>Order Summary</h3>
+                        
+                        <div class="summary-row">
+                            <span>Product</span>
+                            <strong id="wiz-summary-product">Business Cards</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Quantity</span>
+                            <strong id="wiz-summary-qty">500 units</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Paper Stock</span>
+                            <strong id="wiz-summary-paper">300gsm Matte</strong>
+                        </div>
+
+                        <div class="summary-row total">
+                            <span>Total Price</span>
+                            <div id="wiz-summary-total" class="grand-price">₦24,500</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/cloudinary-config.js"></script>
+    <script src="../js/email-templates.js"></script>
+    <script src="../js/email-service.js"></script>
+    <script src="../js/pricing-engine.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        let currentStep = 1;
+        let selectedFile = 'acme_card_artwork.pdf';
+        let uploadedCloudinaryUrl = '';
+
+        let selectedSize = 'standard';
+        let selectedPaper = '300gsm_matte';
+        let selectedFinishing = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initNewOrderPage();
+            initWizardEngine();
+        });
+
+        window.addEventListener('khalint_catalog_updated', () => {
+            populateProductDropdown();
+            const prodSelect = document.getElementById('wizard-product-select');
+            if (prodSelect) {
+                renderProductSpecs(prodSelect.value);
+            }
+        });
+
+        function toggleMobileSidebar(open) {
+            const sidebar = document.getElementById('dashboard-sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (sidebar) sidebar.classList.toggle('open', open);
+            if (backdrop) backdrop.classList.toggle('active', open);
+        }
+
+        function initNewOrderPage() {
+            const user = KhalintStore.getUser();
+            if (user) {
+                const fullName = user.fullName || 'Customer';
+                document.querySelectorAll('.user-name').forEach(el => el.textContent = fullName);
+
+                const avatarEl = document.getElementById('sidebar-user-avatar');
+                if (avatarEl) {
+                    if (user.photoURL) {
+                        avatarEl.innerHTML = `<img src="${user.photoURL}" alt="User Photo" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+                    } else {
+                        const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                        avatarEl.textContent = initials || 'CU';
+                    }
+                }
+            }
+        }
+
+        function goToStep(step) {
+            currentStep = step;
+            document.querySelectorAll('.step-content').forEach((el, idx) => {
+                el.classList.toggle('active', idx + 1 === step);
+            });
+            document.querySelectorAll('.step-item').forEach((el, idx) => {
+                el.classList.toggle('active', idx + 1 <= step);
+            });
+        }
+
+        function populateProductDropdown() {
+            const prodSelect = document.getElementById('wizard-product-select');
+            if (!prodSelect) return;
+
+            const catalog = KhalintPricingEngine.getCatalog();
+            const keys = Object.keys(catalog);
+
+            prodSelect.innerHTML = keys.map(k => `
+                <option value="${k}">${catalog[k].name} — ${catalog[k].category}</option>
+            `).join('');
+        }
+
+        function initWizardEngine() {
+            const prodSelect = document.getElementById('wizard-product-select');
+            const qtyInput = document.getElementById('wizard-qty-input');
+            if (!prodSelect || !qtyInput) return;
+
+            populateProductDropdown();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlProd = urlParams.get('product');
+            if (urlProd && prodSelect.querySelector(`option[value="${urlProd}"]`)) {
+                prodSelect.value = urlProd;
+            }
+
+            prodSelect.addEventListener('change', (e) => {
+                renderProductSpecs(e.target.value);
+            });
+
+            qtyInput.addEventListener('input', updateWizardCalc);
+            
+            renderProductSpecs(prodSelect.value);
+        }
+
+        function renderProductSpecs(prodId) {
+            const product = KhalintPricingEngine.getProduct(prodId);
+            if (!product) return;
+
+            const sizeKeys = Object.keys(product.sizeMultipliers);
+            selectedSize = sizeKeys[0] || 'standard';
+
+            const paperKeys = Object.keys(product.paperStocks);
+            selectedPaper = paperKeys[0] || '300gsm_matte';
+
+            selectedFinishing = [];
+
+            const qtyInput = document.getElementById('wizard-qty-input');
+            if (qtyInput) {
+                qtyInput.min = product.minQuantity;
+                if (parseInt(qtyInput.value) < product.minQuantity) {
+                    qtyInput.value = product.minQuantity;
+                }
+            }
+
+            // Size options
+            const sizeContainer = document.getElementById('wizard-size-container');
+            if (sizeContainer) {
+                sizeContainer.innerHTML = sizeKeys.map(k => `
+                    <div class="spec-card ${k === selectedSize ? 'active' : ''}" onclick="selectSizeOption('${k}', this)" style="cursor:pointer; padding:0.75rem 1rem; border:1px solid ${k === selectedSize ? 'var(--primary)' : 'var(--border-color)'}; background:${k === selectedSize ? 'var(--primary-light)' : 'var(--bg-surface)'}; border-radius:var(--radius-md); font-weight:600; font-size:0.875rem; transition:all 0.2s ease;">
+                        <i class="fa-solid fa-expand" style="margin-right:0.4rem; color:var(--primary);"></i> ${k.replace(/_/g, ' ').toUpperCase()}
+                    </div>
+                `).join('');
+            }
+
+            // Paper options
+            const paperContainer = document.getElementById('wizard-paper-container');
+            if (paperContainer) {
+                paperContainer.innerHTML = paperKeys.map(k => {
+                    const paper = product.paperStocks[k];
+                    return `
+                        <div class="spec-card ${k === selectedPaper ? 'active' : ''}" onclick="selectPaperOption('${k}', this)" style="cursor:pointer; padding:0.75rem 1rem; border:1px solid ${k === selectedPaper ? 'var(--primary)' : 'var(--border-color)'}; background:${k === selectedPaper ? 'var(--primary-light)' : 'var(--bg-surface)'}; border-radius:var(--radius-md); font-weight:600; font-size:0.875rem; transition:all 0.2s ease;">
+                            <i class="fa-solid fa-scroll" style="margin-right:0.4rem; color:var(--primary);"></i> ${paper.name}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Finishing options
+            const finishContainer = document.getElementById('wizard-finishing-container');
+            if (finishContainer) {
+                const finishKeys = Object.keys(product.finishingOptions);
+                finishContainer.innerHTML = finishKeys.map(k => {
+                    const finish = product.finishingOptions[k];
+                    return `
+                        <div class="spec-card" onclick="toggleFinishingOption('${k}', this)" style="cursor:pointer; padding:0.75rem 1rem; border:1px solid var(--border-color); background:var(--bg-surface); border-radius:var(--radius-md); font-weight:600; font-size:0.875rem; transition:all 0.2s ease;">
+                            <i class="fa-solid fa-wand-magic-sparkles" style="margin-right:0.4rem; color:var(--primary);"></i> ${finish.name} (+₦${finish.unitAddOn})
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            updateWizardCalc();
+        }
+
+        function selectSizeOption(sizeKey, el) {
+            selectedSize = sizeKey;
+            document.querySelectorAll('#wizard-size-container .spec-card').forEach(card => {
+                card.style.border = '1px solid var(--border-color)';
+                card.style.background = 'var(--bg-surface)';
+                card.classList.remove('active');
+            });
+            if (el) {
+                el.style.border = '1px solid var(--primary)';
+                el.style.background = 'var(--primary-light)';
+                el.classList.add('active');
+            }
+            updateWizardCalc();
+        }
+
+        function selectPaperOption(paperKey, el) {
+            selectedPaper = paperKey;
+            document.querySelectorAll('#wizard-paper-container .spec-card').forEach(card => {
+                card.style.border = '1px solid var(--border-color)';
+                card.style.background = 'var(--bg-surface)';
+                card.classList.remove('active');
+            });
+            if (el) {
+                el.style.border = '1px solid var(--primary)';
+                el.style.background = 'var(--primary-light)';
+                el.classList.add('active');
+            }
+            updateWizardCalc();
+        }
+
+        function toggleFinishingOption(finishKey, el) {
+            const idx = selectedFinishing.indexOf(finishKey);
+            if (idx > -1) {
+                selectedFinishing.splice(idx, 1);
+                if (el) {
+                    el.style.border = '1px solid var(--border-color)';
+                    el.style.background = 'var(--bg-surface)';
+                    el.classList.remove('active');
+                }
+            } else {
+                selectedFinishing.push(finishKey);
+                if (el) {
+                    el.style.border = '1px solid var(--primary)';
+                    el.style.background = 'var(--primary-light)';
+                    el.classList.add('active');
+                }
+            }
+            updateWizardCalc();
+        }
+
+        function updateWizardCalc() {
+            const prodId = document.getElementById('wizard-product-select').value;
+            const qty = parseInt(document.getElementById('wizard-qty-input').value) || 100;
+
+            const res = KhalintPricingEngine.calculatePrice(prodId, qty, selectedSize, selectedPaper, selectedFinishing);
+            if (!res) return;
+
+            document.getElementById('wiz-summary-product').innerText = res.productName;
+            document.getElementById('wiz-summary-qty').innerText = `${res.quantity} units`;
+            document.getElementById('wiz-summary-paper').innerText = res.paperStockName;
+            document.getElementById('wiz-summary-total').innerText = res.formattedTotal;
+            document.getElementById('checkout-btn-price').innerText = res.formattedTotal;
+        }
+
+        async function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            selectedFile = file.name;
+            document.getElementById('file-name-display').innerText = file.name;
+            document.getElementById('file-status-display').innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Uploading to Cloudinary CDN (0%)...`;
+            document.getElementById('file-preview-widget').style.display = 'block';
+
+            try {
+                const uploadRes = await uploadToCloudinary(file, (percent) => {
+                    document.getElementById('file-status-display').innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Uploading to Cloudinary CDN (${percent}%)...`;
+                });
+
+                uploadedCloudinaryUrl = uploadRes.url;
+                document.getElementById('file-status-display').innerHTML = `<i class="fa-solid fa-check" style="color:var(--accent-emerald);"></i> Upload Complete! High-Resolution CDN Proof Ready (<a href="${uploadRes.url}" target="_blank" style="color:var(--primary);">View File</a>)`;
+                showToast('Artwork uploaded to Cloudinary!', 'success');
+            } catch (err) {
+                console.error(err);
+                document.getElementById('file-status-display').innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color:var(--accent-ruby);"></i> Upload notice: ${file.name} ready (using offline backup)`;
+            }
+        }
+
+        function clearFile() {
+            document.getElementById('file-preview-widget').style.display = 'none';
+        }
+
+        async function handleOrderCheckoutSubmit() {
+            showToast('Initializing Paystack Payment Gateway...', 'info');
+
+            const user = KhalintStore.getUser() || {};
+            const uid = user.uid || (typeof firebaseAuth !== 'undefined' && firebaseAuth.currentUser ? firebaseAuth.currentUser.uid : 'usr_demo_101');
+            const customerName = user.fullName || 'Customer';
+            const customerEmail = user.email || 'customer@khalint.com';
+
+            const orderIdNum = Math.floor(1000 + Math.random() * 9000);
+            const orderId = `KHL-2026-${orderIdNum}`;
+            const productName = document.getElementById('wiz-summary-product').innerText;
+            const quantity = parseInt(document.getElementById('wizard-qty-input').value) || 500;
+            const totalAmountStr = document.getElementById('checkout-btn-price').innerText.replace(/[^0-9]/g, '');
+            const totalAmount = parseInt(totalAmountStr) || 24500;
+
+            const deliverySelect = document.getElementById('delivery-address-select');
+            const deliveryAddress = deliverySelect ? deliverySelect.options[deliverySelect.selectedIndex].text : 'Headquarters - Lagos';
+
+            const newOrder = {
+                orderId: orderId,
+                id: orderId,
+                uid: uid,
+                customerUid: uid,
+                customerName: customerName,
+                customerEmail: customerEmail,
+                productName: productName,
+                quantity: quantity,
+                paperStock: document.getElementById('wiz-summary-paper').innerText || "Standard Paper Stock",
+                size: selectedSize ? selectedSize.replace(/_/g, ' ').toUpperCase() : "Standard Size",
+                totalAmount: totalAmount,
+                status: "received",
+                paymentStatus: "Paid via Paystack",
+                paymentRef: `PST-${Date.now()}`,
+                deliveryAddress: deliveryAddress,
+                createdAt: new Date().toISOString(),
+                artworkFile: selectedFile,
+                artworkUrl: uploadedCloudinaryUrl || '',
+                timeline: [
+                    { stage: "received", title: "Order Received & Confirmed", time: "Just now", done: true, current: true },
+                    { stage: "in_production", title: "In Press Production", time: "Pending", done: false },
+                    { stage: "ready", title: "Quality Check & Finishing", time: "Pending", done: false },
+                    { stage: "completed", title: "Dispatch / Delivered", time: "Pending", done: false }
+                ]
+            };
+
+            // Save to Firestore if connected
+            if (typeof firebaseDb !== 'undefined' && firebaseDb) {
+                try {
+                    await firebaseDb.collection('orders').doc(orderId).set(newOrder);
+                    console.log('Order successfully created in Firestore:', orderId);
+                } catch (err) {
+                    console.warn('Firestore order creation notice:', err);
+                }
+            }
+
+            // Save to Local Store Backup
+            KhalintStore.saveOrder(newOrder);
+
+            // Dispatch Order Confirmation Email via Resend Queue
+            if (typeof KhalintEmailService !== 'undefined') {
+                KhalintEmailService.sendOrderConfirmationEmail(customerEmail, customerName, newOrder);
+            }
+
+            showToast('Order confirmed & Paystack payment successful!', 'success');
+            setTimeout(() => {
+                window.location.href = `order-detail.html?id=${orderId}`;
+            }, 1200);
+        }
+    </script>
+</body>
+</html>

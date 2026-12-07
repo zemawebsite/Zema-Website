@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — Admin Studio | WEALTHY KITCHEN</title>
+  <meta name="description" content="WEALTHY KITCHEN admin overview: revenue, orders and inventory at a glance.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#a91e49">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div id="page-loader" class="page-loader"><div class="brand-mark">W</div><span>STUDIO</span></div>
+  <div class="admin-shell is-guarded">
+    <aside data-admin-sidebar></aside>
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <button class="icon-btn admin-menu-btn" id="adminMenuBtn" aria-label="Open admin menu"><i class="fa-solid fa-bars"></i></button>
+          <span class="eyebrow">Control room</span>
+          <h1>Good day, <em id="adminName">Chief.</em></h1>
+        </div>
+        <div class="row" style="gap:10px;align-items:center">
+          <button class="btn btn--glass" id="chimeToggle" title="Toggle kitchen order audio chime"><i class="fa-solid fa-bell"></i> Chime on</button>
+          <a class="btn btn--primary" href="products.html?new=1" id="quickAddBtn"><i class="fa-solid fa-plus"></i> Add product</a>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card" style="--i:0"><span>Revenue today <i class="fa-solid fa-naira-sign"></i></span><strong id="statToday">—</strong></div>
+        <div class="stat-card" style="--i:1"><span>Revenue (7 days) <i class="fa-solid fa-chart-line"></i></span><strong id="statWeek">—</strong></div>
+        <div class="stat-card" style="--i:2"><span>To fulfil <i class="fa-solid fa-fire-burner"></i></span><strong id="statOpen">—</strong></div>
+        <div class="stat-card" style="--i:3"><span>Avg. order (30d) <i class="fa-solid fa-receipt"></i></span><strong id="statAov">—</strong></div>
+      </div>
+
+      <div class="cart-layout" style="grid-template-columns:1fr 360px">
+        <section class="panel">
+          <div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 style="font-size:24px">Revenue — last 7 days</h2></div>
+          <div id="revenueChart" style="height:220px"></div>
+          <div class="row" style="justify-content:space-between;margin:28px 0 14px"><h2 style="font-size:24px">Recent orders</h2><a class="text-link" href="orders.html">All orders <i class="fa-solid fa-arrow-right"></i></a></div>
+          <div class="table-wrap"><table class="table" style="min-width:560px"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentOrders"></tbody></table></div>
+        </section>
+        <aside class="panel">
+          <h2 style="font-size:24px;margin-bottom:6px">Low stock</h2>
+          <p class="muted" style="margin-bottom:14px;font-size:14px">Products with fewer than 10 left. Quick restock below:</p>
+          <div class="stack" id="lowStock"></div>
+        </aside>
+      </div>
+
+      <div class="analytics-grid">
+        <section class="panel">
+          <div class="row" style="justify-content:space-between;margin-bottom:16px">
+            <h2 style="font-size:22px">Top performing dishes</h2>
+            <span class="muted" style="font-size:13px">Last 30 days</span>
+          </div>
+          <div id="topDishesList">
+            <p class="muted" style="font-size:13px">Loading performance data…</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="row" style="justify-content:space-between;margin-bottom:16px">
+            <h2 style="font-size:22px">Kitchen rush hours</h2>
+            <span class="muted" style="font-size:13px">Order density</span>
+          </div>
+          <div id="rushHoursList">
+            <p class="muted" style="font-size:13px">Analyzing order distribution…</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="../js/admin/overview.js"></script>
+</body>
+</html>

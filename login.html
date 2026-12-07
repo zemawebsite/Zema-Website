@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up - Zema Website</title>
+    <meta name="description" content="Login or Sign Up to Zema Website to access premium courses and features.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Image/Zema Icon.png">
+    <link rel="apple-touch-icon" href="Image/Zema Icon.png">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://zemawebsite.com/login.html">
+    <meta property="og:title" content="Login / Sign Up - Zema Website">
+    <meta property="og:description" content="Login or Sign Up to Zema Website to access premium courses and features.">
+    <meta property="og:image" content="https://zemawebsite.com/Image/Zema Icon.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://zemawebsite.com/login.html">
+    <meta property="twitter:title" content="Login / Sign Up - Zema Website">
+    <meta property="twitter:description"
+        content="Login or Sign Up to Zema Website to access premium courses and features.">
+    <meta property="twitter:image" content="https://zemawebsite.com/Image/Zema Icon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/auth.css">
+
+    <!-- Font Awesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            // Replace "YOUR_PUBLIC_KEY" with your actual Public Key from EmailJS Account page
+            emailjs.init("Pls-2P5FxV3-80Vqh");
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="header" class="scrolled">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="Image/Zemalogo3.png" alt="Zema Logo" class="logo-img">
+            </a>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html#hero">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="courses.html">Our Courses</a></li>
+                    <li><a href="index.html#partners">Partner With Us</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay"></div>
+
+    <!-- Auth Section -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-card">
+                <!-- Robot Animation Container -->
+                <div class="robot-container">
+                    <div class="robot">
+                        <div class="robot-head">
+                            <div class="robot-eyes">
+                                <div class="eye left">
+                                    <div class="pupil"></div>
+                                </div>
+                                <div class="eye right">
+                                    <div class="pupil"></div>
+                                </div>
+                            </div>
+                            <div class="robot-mouth"></div>
+                        </div>
+                        <div class="robot-hands">
+                            <div class="hand left"></div>
+                            <div class="hand right"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auth Forms -->
+                <div class="auth-forms">
+                    <div class="auth-toggle">
+                        <button id="loginBtn" class="active">Login</button>
+                        <button id="signupBtn">Sign Up</button>
+
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form active">
+                        <h2>Welcome Back!</h2>
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="loginPassword" required placeholder="Enter your password">
+                                <i class="fas fa-eye toggle-password" data-target="loginPassword"></i>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Login</button>
+
+                        <!-- Error Message for No Account -->
+                        <div id="noAccountError" class="auth-error-message" style="display: none;">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <div>
+                                <p><strong>No account found!</strong></p>
+                                <p>Don't have an account yet? Create one to get started.</p>
+                            </div>
+                            <button type="button" class="btn btn-accent" id="switchToSignup">
+                                <i class="fas fa-user-plus"></i> Sign Up Now
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Sign Up Form -->
+                    <form id="signupForm" class="auth-form">
+                        <h2>Create Account</h2>
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Create Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="signupPassword" required placeholder="Create a password">
+                                <i class="fas fa-eye toggle-password" data-target="signupPassword"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="confirmPassword" required
+                                    placeholder="Confirm your password">
+                                <i class="fas fa-eye toggle-password" data-target="confirmPassword"></i>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                    </form>
+
+
+
+                    <!-- Forgot Password Form -->
+                    <form id="forgotPasswordForm" class="auth-form">
+                        <h2>Reset Password</h2>
+                        <p>Enter your email to receive a 7-digit reset code.</p>
+                        <div class="form-group">
+                            <label for="resetEmail">Email Address</label>
+                            <input type="email" id="resetEmail" required placeholder="Enter your email">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Send Reset Code</button>
+                        <div class="form-actions center">
+                            <a href="#" id="backToLogin">Back to Login</a>
+                        </div>
+                    </form>
+
+                    <!-- Verification Form (Hidden by default) -->
+                    <form id="verificationForm" class="auth-form">
+                        <h2>Verify Code</h2>
+                        <p>Enter the 7-character code sent to your email.</p>
+                        <div class="verification-code-container">
+                            <input type="text" maxlength="1" class="code-input" required>
+                            <input type="text" maxlength="1" class="code-input" required>
+                            <input type="text" maxlength="1" class="code-input" required>
+                            <input type="text" maxlength="1" class="code-input" required>
+                            <input type="text" maxlength="1" class="code-input" required>
+                            <input type="text" maxlength="1" class="code-input" required>
+                            <input type="text" maxlength="1" class="code-input" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Verify Code</button>
+                        <div class="form-actions center">
+                            <a href="#" id="resendCode">Resend Code</a>
+                        </div>
+                    </form>
+
+                    <!-- New Password Form (Hidden by default) -->
+                    <form id="newPasswordForm" class="auth-form">
+                        <h2>Create New Password</h2>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="newPassword" required placeholder="Enter new password">
+                                <i class="fas fa-eye toggle-password" data-target="newPassword"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmNewPassword">Confirm New Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="confirmNewPassword" required
+                                    placeholder="Confirm new password">
+                                <i class="fas fa-eye toggle-password" data-target="confirmNewPassword"></i>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Update Password</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <p>&copy; 2026 ZemaWebsite. All rights reserved.</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-links">
+                    <a href="privacy-policy.html" class="footer-link">Privacy Policy</a>
+                    <span class="separator">|</span>
+                    <a href="refund-policy.html" class="footer-link">Refund Policies</a>
+                    <span class="separator">|</span>
+                    <a href="terms-conditions.html" class="footer-link">Terms and Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/main.js"></script>
+    <script src="scripts/auth.js"></script>
+</body>
+
+</html>

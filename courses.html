@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Courses - Zema Website</title>
+    <meta name="description" content="Explore our premium technology courses and training programs.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Image/Zema Icon.png">
+    <link rel="apple-touch-icon" href="Image/Zema Icon.png">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://zemawebsite.com/courses.html">
+    <meta property="og:title" content="Our Courses - Zema Website">
+    <meta property="og:description" content="Explore our premium technology courses and training programs.">
+    <meta property="og:image" content="https://zemawebsite.com/Image/Zema Icon.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://zemawebsite.com/courses.html">
+    <meta property="twitter:title" content="Our Courses - Zema Website">
+    <meta property="twitter:description" content="Explore our premium technology courses and training programs.">
+    <meta property="twitter:image" content="https://zemawebsite.com/Image/Zema Icon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+
+    <!-- Font Awesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="header" class="scrolled">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="Image/Zemalogo3.png" alt="Zema Logo" class="logo-img">
+            </a>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html#hero">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="courses.html" class="active">Our Courses</a></li>
+                    <li><a href="index.html#partners">Partner With Us</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="login.html" class="btn btn-login">Login / Sign Up</a>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay"></div>
+
+    <!-- Courses Section -->
+    <section class="section">
+        <div class="container">
+            <h1 class="section-title">Our Premium Courses</h1>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">
+                Enhance your tech skills with our comprehensive training programs designed for the future.
+            </p>
+
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-shield">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Cybersecurity & Ethical Hacking</h3>
+                        <p class="course-description">Master network security, penetration testing, and SOC analysis.
+                            Protect systems from cyber threats.</p>
+                        <div class="course-footer">
+                            <span class="course-price">6 Months</span>
+                            <a href="courses/cybersecurity.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-code">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Web Development</h3>
+                        <p class="course-description">Full-Stack Development with HTML, CSS, JavaScript, React, Node.js,
+                            and more.</p>
+                        <div class="course-footer">
+                            <span class="course-price">3 Months</span>
+                            <a href="courses/web-development.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-design">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">UI/UX Design</h3>
+                        <p class="course-description">Learn Design Thinking, Wireframing, Prototyping, Figma, and Adobe
+                            XD.</p>
+                        <div class="course-footer">
+                            <span class="course-price">3 Months</span>
+                            <a href="courses/ui-ux-design.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-data">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Data Analysis</h3>
+                        <p class="course-description">Excel, Power BI, Python for Data Analysis, SQL, and Database
+                            Querying.</p>
+                        <div class="course-footer">
+                            <span class="course-price">6 Months</span>
+                            <a href="courses/data-analysis.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-python">
+                            <i class="fab fa-python"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Python Programming</h3>
+                        <p class="course-description">Python Fundamentals, OOP, Data Structures, Algorithms, and Web
+                            Scraping.</p>
+                        <div class="course-footer">
+                            <span class="course-price">3 Months</span>
+                            <a href="courses/python-programming.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-mobile">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">App Development</h3>
+                        <p class="course-description">Mobile App Development with React Native, Flutter, Dart, and UI/UX
+                            Design.</p>
+                        <div class="course-footer">
+                            <span class="course-price">6 Months</span>
+                            <a href="courses/app-development.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 7 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-marketing">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Digital Marketing</h3>
+                        <p class="course-description">Social Media Marketing, Google Ads, SEO, Content Marketing, and
+                            Growth Strategies.</p>
+                        <div class="course-footer">
+                            <span class="course-price">3 Months</span>
+                            <a href="courses/digital-marketing.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 8 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-project">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Project Management</h3>
+                        <p class="course-description">Agile & Traditional PM, Planning, Scheduling, Scrum, Risk
+                            Management.</p>
+                        <div class="course-footer">
+                            <span class="course-price">3 Months</span>
+                            <a href="courses/project-management.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 9 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-video">
+                            <i class="fas fa-video"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Videography & Editing</h3>
+                        <p class="course-description">Camera Operation, Cinematography, Adobe Premiere Pro, After
+                            Effects, Color Grading.</p>
+                        <div class="course-footer">
+                            <span class="course-price">3 Months</span>
+                            <a href="courses/videography.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 10 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-forex">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Forex Trading</h3>
+                        <p class="course-description">Currency Trading, Market Fundamentals, Technical Analysis, Risk
+                            Management.</p>
+                        <div class="course-footer">
+                            <span class="course-price">3 Months</span>
+                            <a href="courses/forex-trading.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 11 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-computer">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Computer Literacy</h3>
+                        <p class="course-description">Computer Basics, Operating Systems, Microsoft Office Suite,
+                            Internet & Email.</p>
+                        <div class="course-footer">
+                            <span class="course-price">3 Months</span>
+                            <a href="courses/computer-literacy.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 12 -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <div class="course-icon-container anim-graphic">
+                            <i class="fas fa-bezier-curve"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Graphic Design</h3>
+                        <p class="course-description">Design Fundamentals, Adobe Photoshop, Illustrator, Visual
+                            Communication.</p>
+                        <div class="course-footer">
+                            <span class="course-price">5 Months</span>
+                            <a href="courses/graphic-design.html" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <p>&copy; 2026 ZemaWebsite. All rights reserved.</p>
+                <p class="footer-tagline">
+                    <i class="fas fa-star tagline-icon"></i>
+                    ....Embracing Innovations
+                    <i class="fas fa-star tagline-icon"></i>
+                </p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-socials">
+                    <a href="https://www.facebook.com/wisdom.nwajiaku" class="social-icon facebook"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/in/wisdom-nwajiaku-894720389/" class="social-icon linkedin"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/2347043850950" class="social-icon whatsapp"><i
+                            class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.youtube.com/@WisdomNwajiaku" class="social-icon youtube"><i
+                            class="fab fa-youtube"></i></a>
+                </div>
+                <div class="footer-links">
+                    <a href="privacy-policy.html" class="footer-link">Privacy Policy</a>
+                    <span class="separator">|</span>
+                    <a href="refund-policy.html" class="footer-link">Refund Policies</a>
+                    <span class="separator">|</span>
+                    <a href="terms-conditions.html" class="footer-link">Terms and Conditions</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Location -->
+        <div class="footer-location">
+            <div class="container">
+                <i class="fas fa-map-marker-alt location-icon"></i>
+                <span class="location-text">ESUT, Enugu State, Nigeria</span>
+            </div>
+        </div>
+        <button id="scroll-top" aria-label="Scroll to Top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/main.js"></script>
+</body>
+
+</html>
